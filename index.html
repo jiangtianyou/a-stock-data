@@ -1,636 +1,305 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>强势股策略看板 - 2026-08-10</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #080b11;
-            --header-bg: rgba(8, 11, 17, 0.85);
-            --card-bg: rgba(18, 24, 38, 0.65);
-            --card-border: rgba(255, 255, 255, 0.05);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #6366f1;
-            --stock-up: #ef4444;
-            --stock-down: #10b981;
-            --stock-none: #64748b;
-            --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding-bottom: calc(30px + var(--safe-area-inset-bottom));
-            line-height: 1.4;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        /* Sticky Header */
-        .sticky-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--header-bg);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 0.85rem 1rem 0.65rem 1rem;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.65rem;
-        }
-
-        .title-group h1 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #ffffff, #c7d2fe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .title-group p {
-            font-size: 0.725rem;
-            color: var(--text-muted);
-            margin-top: 1px;
-        }
-
-        .date-pill {
-            background: rgba(99, 102, 241, 0.12);
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            color: #a5b4fc;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.25rem 0.6rem;
-            border-radius: 9999px;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        /* Stats Grid */
-        .stats-summary {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.5rem;
-            margin: 0.75rem 1rem 0.25rem 1rem;
-        }
-
-        .stat-pill {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 0.5rem;
-            padding: 0.5rem 0.25rem;
-            text-align: center;
-        }
-
-        .stat-pill-num {
-            font-size: 0.95rem;
-            font-weight: 700;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        .stat-pill-label {
-            font-size: 0.6rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* Filter Controls */
-        .search-row {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 0.55rem;
-        }
-
-        .search-box {
-            position: relative;
-            flex: 1;
-        }
-
-        .search-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 0.5rem;
-            padding: 0.45rem 0.75rem 0.45rem 1.85rem;
-            color: var(--text-main);
-            font-size: 0.85rem;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        .search-input:focus {
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 0.65rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 12px;
-            height: 12px;
-            color: var(--text-muted);
-            stroke-width: 2.5;
-        }
-
-        .tabs-row {
-            display: flex;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 0.15rem;
-            border-radius: 0.5rem;
-        }
-
-        .tab-item {
-            flex: 1;
-            text-align: center;
-            padding: 0.45rem 0;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            background: transparent;
-            border: none;
-            border-radius: 0.35rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .tab-item.active {
-            background: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
-        }
-
-        /* Sort Bar */
-        .sort-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.45rem 1rem;
-            font-size: 0.725rem;
-            color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.01);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-        }
-
-        .sort-options {
-            display: flex;
-            gap: 0.75rem;
-        }
-
-        .sort-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            font-size: 0.725rem;
-        }
-
-        .sort-btn.active {
-            color: var(--primary);
-        }
-
-        .sort-btn .dir-icon {
-            font-family: monospace;
-            font-size: 0.75rem;
-        }
-
-        /* Stocks Cards Feed */
-        .stocks-list {
-            padding: 0.75rem 0.85rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-
-        .stock-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 0.75rem;
-            padding: 0.8rem 0.9rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-            transition: transform 0.15s, background-color 0.15s;
-        }
-
-        .stock-card:active {
-            transform: scale(0.98);
-            background: rgba(22, 30, 49, 0.95);
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .stock-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .name-and-tag {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .stock-name {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .trigger-badge {
-            font-size: 0.6rem;
-            font-weight: 600;
-            padding: 0.05rem 0.35rem;
-            border-radius: 0.25rem;
-        }
-
-        .trigger-badge.left-buy {
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.25);
-        }
-
-        .trigger-badge.right-buy {
-            background: rgba(236, 72, 153, 0.15);
-            color: #f472b6;
-            border: 1px solid rgba(236, 72, 153, 0.25);
-        }
-
-        .stock-code-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            color: var(--primary);
-            font-family: 'Outfit', monospace;
-            font-weight: 600;
-            font-size: 0.75rem;
-            text-decoration: none;
-            padding: 1px 0;
-            align-self: flex-start;
-        }
-
-        .stock-code-badge svg {
-            width: 10px;
-            height: 10px;
-        }
-
-        .stock-prices {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-
-        .price-info {
-            text-align: right;
-        }
-
-        .latest-price {
-            font-size: 1.15rem;
-            font-weight: 700;
-            font-family: 'Outfit', monospace;
-            color: #ffffff;
-            line-height: 1.1;
-        }
-
-        .latest-price.up {
-            color: var(--stock-up);
-        }
-
-        .latest-price.down {
-            color: var(--stock-down);
-        }
-
-        .latest-price.none {
-            color: var(--text-main);
-        }
-
-        .stop-loss {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .stop-loss span {
-            color: #f87171;
-            font-weight: 600;
-            font-family: 'Outfit', monospace;
-        }
-
-        .change-pill {
-            min-width: 70px;
-            text-align: center;
-            padding: 0.35rem 0.45rem;
-            border-radius: 0.375rem;
-            font-family: 'Outfit', monospace;
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: #ffffff;
-        }
-
-        .change-pill.up {
-            background: var(--stock-up);
-            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
-        }
-
-        .change-pill.down {
-            background: var(--stock-down);
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
-        }
-
-        .change-pill.none {
-            background: var(--stock-none);
-        }
-
-        /* Rationale Body */
-        .card-body {
-            background: rgba(0, 0, 0, 0.18);
-            border-radius: 0.4rem;
-            padding: 0.55rem 0.7rem;
-            margin-top: 0.45rem;
-            font-size: 0.775rem;
-            line-height: 1.4;
-            color: #cbd5e1;
-            border: 1px solid rgba(255, 255, 255, 0.02);
-        }
-
-        .logic-label {
-            font-size: 0.65rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 2px;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 0.4rem;
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            font-family: 'Outfit', sans-serif;
-        }
-
-        /* Empty State */
-        .empty-state {
-            display: none;
-            text-align: center;
-            padding: 4rem 2rem;
-            color: var(--text-muted);
-        }
-
-        .empty-state svg {
-            width: 36px;
-            height: 36px;
-            margin-bottom: 0.5rem;
-            opacity: 0.3;
-            stroke: currentColor;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>矛盾分析法盘面复盘 · 2026-12-24</title>
+<style>
+:root{--bg:#f5f7fa;--card:#ffffff;--ink:#1b2430;--sub:#5b6778;--line:#e3e8ef;--up:#d92b2b;--dn:#0f9d58;--accent:#2f5cc8;--amber:#b4690e;--soft:#eef3fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.65;font-size:14px;padding:24px 16px 60px}
+.wrap{max-width:1160px;margin:0 auto}
+header{background:linear-gradient(135deg,#fff 0%,#eef3fb 100%);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{font-size:26px;line-height:1.35;margin:6px 0 8px;font-weight:800}
+.meta{color:var(--sub);font-size:12.5px}
+.lead{background:#fff;border:1px solid #cbd9f5;border-left:5px solid var(--accent);border-radius:10px;padding:18px 22px;margin:16px 0}
+.lead h2{font-size:16px;color:var(--accent);margin-bottom:8px}
+.lead p{font-size:15px;font-weight:700;line-height:1.75}
+.lead ul{margin:10px 0 0 18px;color:var(--sub);font-size:13.5px}
+.lead li{margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--sub);margin-bottom:6px}
+.kpi .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--sub);margin-top:3px}
+.up{color:var(--up)!important}.dn{color:var(--dn)!important}.fl{color:var(--sub)!important}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:16px}
+h2.sec{font-size:18px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+h3{font-size:15px;font-weight:700;margin:18px 0 8px;color:#243247}
+p{margin:8px 0;color:#2c3746}
+ul,ol{margin:8px 0 8px 20px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px}
+th{background:#f0f4fa;color:#3a4a60;font-weight:700;text-align:left;padding:8px 10px;border-bottom:2px solid #dbe3ef;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #edf1f7}
+tr:hover td{background:#fafcff}
+td.nm{font-weight:600}
+.code{color:#8b97a8;font-size:11px;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.chart{width:100%;height:340px}
+.chart.sm{height:280px}
+.cap{font-size:12px;color:var(--sub);margin:2px 0 10px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;margin-right:6px}
+.t-root{background:#fdeaea;color:#b42318}.t-branch{background:#eef3fb;color:#2f5cc8}.t-div{background:#fff4e5;color:#b4690e}
+.t-low{background:#e7f7ee;color:#0b7a43}.t-mid{background:#fff4e5;color:#b4690e}.t-high{background:#fdeaea;color:#b42318}
+.box{background:#f8fafd;border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:10px 0}
+.box h4{font-size:14px;margin-bottom:6px;color:#243247}
+.big{font-size:16px;font-weight:700;line-height:1.6}
+.note{font-size:12px;color:var(--sub)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.node{background:#eef3fb;border:1px solid #cbd9f5;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
+.arrow{color:var(--accent);font-weight:800}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:12px 0}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Sticky Header Controls -->
-        <div class="sticky-header">
-            <div class="header-top">
-                <div class="title-group">
-                    <h1>强势股策略看板</h1>
-                    <p>实时条件选股监控平台</p>
-                </div>
-                <div class="date-pill">2026-08-10</div>
-            </div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">矛盾分析法 · 单日盘面复盘</div>
+  <h1>2026-12-24（周四）：缩量换道 —— 机器人链「促低就高」，宽度的修复与高度的缺席</h1>
+  <div class="meta">数据截至 2026-12-24 收盘 · 方法论：《要精心再精心地分析和解决矛盾》辩证矛盾分析法 · 涨=红 / 跌=绿 · 货币单位 ¥</div>
+  <div class="lead">
+    <h2>首屏结论（主要矛盾）</h2>
+    <p>今日决定全局的主要矛盾，不是「涨跌」，而是<b>缩量存量博弈下，资金从受外部管制压制的算力硬件链与高位防御端，集中切向有产业落地证据的低位人形机器人链</b>：它同时解释了 2943 涨 / 2382 跌的广度翻转、北证50 <span class="up">+1.83%</span> 与中证红利 <span class="dn">-0.56%</span> 的 2.39pct 分化、机器人概念主力净流入 92.82 亿与全市场主力合计 -10.43 亿的背离，以及「情绪三项同向改善、成交额却缩至 11982.70 亿」的矛盾统一。</p>
+    <ul>
+      <li><b>定性</b>：外部冲击边际钝化后的「缩量结构再平衡 / 主线和高度待确认」阶段，<b>不是增量入场，也不是趋势反转</b>。</li>
+      <li><b>健康度短板</b>：涨停 62 家中首板 54 家（87.1%）、最高仅 3 板、晋级率 25.0%，属宽度型首日扩散；两市成交较昨日缩 1127.47 亿（<span class="dn">-8.60%</span>），仅为 250 日均值的 51.9%。</li>
+      <li><b>不迎合提醒</b>：昨日「算力硬件估值重估」并未解除，只是斜率骤降（元件+通信设备今日合计净流出 -6.91 亿，对比 5 日 -452.87 亿）；中际旭创订单未砍属一手事实，但尚未转化为板块定价权。</li>
+    </ul>
+  </div>
+</header>
 
-            <!-- Search and segmented filters -->
-            <div class="search-row">
-                <div class="search-box">
-                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" class="search-input" id="searchInput" placeholder="搜索股票代码或名称...">
-                </div>
-            </div>
+<div class="kpis">
+  <div class="kpi"><div class="k">上证指数</div><div class="v up">3583.72</div><div class="s"><span class="up">+0.14%</span> · ¥5403.69亿</div></div>
+  <div class="kpi"><div class="k">科创50 / 北证50</div><div class="v up">+1.35% / +1.83%</div><div class="s">成长与小微盘领涨</div></div>
+  <div class="kpi"><div class="k">两市成交额</div><div class="v dn">11982.70 亿</div><div class="s">较上日 1127.47 亿（<span class="dn">-8.60%</span>）</div></div>
+  <div class="kpi"><div class="k">涨 / 跌 / 平</div><div class="v">2943 / 2382 / 258</div><div class="s">上涨占比 52.71%（昨 12.84%）</div></div>
+  <div class="kpi"><div class="k">涨停 / 封板率</div><div class="v up">62 / 73.81%</div><div class="s">昨 32 / 64.00%，触板 84</div></div>
+  <div class="kpi"><div class="k">跌停 / 封死率</div><div class="v dn">14 / 70.00%</div><div class="s">昨 24 / 75.00%，被买回 6 只</div></div>
+</div>
 
-            <div class="tabs-row">
-                <button class="tab-item active" data-filter="all">全部 (47)</button>
-                <button class="tab-item" data-filter="左侧支撑低吸">左侧 (39)</button>
-                <button class="tab-item" data-filter="右侧倍量确认">右侧 (8)</button>
-            </div>
-        </div>
+<section>
+<h2 class="sec">一、把材料搞全弄准（客观事实清单）</h2>
+<h3>1.1 指数：小微盘与科创领涨，红利与权重退潮</h3>
+<div id="c_idx" class="chart sm"></div>
+<div class="cap">图1 · 主要指数涨跌幅（%，红涨绿跌）｜来源：westock / 腾讯行情快照，2026-12-24 收盘</div>
+<table><thead><tr><th>指数</th><th>收盘</th><th>今日涨跌</th><th>成交额(¥亿)</th><th>年初至今</th><th>近20日</th><th>52周位置</th><th>PE</th></tr></thead><tbody><tr><td class='nm'>上证指数</td><td>3583.72</td><td class='up'>+0.14%</td><td>5403.69</td><td class='dn'>-9.70%</td><td class='up'>+3.07%</td><td>16.0%</td><td>16.31</td></tr><tr><td class='nm'>深证成指</td><td>10478.06</td><td class='up'>+0.39%</td><td>6579.01</td><td class='dn'>-22.53%</td><td class='up'>+3.91%</td><td>7.8%</td><td>32.87</td></tr><tr><td class='nm'>创业板指</td><td>2238.04</td><td class='up'>+0.48%</td><td>2975.57</td><td class='dn'>-30.13%</td><td class='up'>+2.20%</td><td>3.7%</td><td>41.14</td></tr><tr><td class='nm'>科创50</td><td>1263.06</td><td class='up'>+1.35%</td><td>730.70</td><td class='dn'>-6.04%</td><td class='up'>+7.95%</td><td>11.6%</td><td>41.28</td></tr><tr><td class='nm'>上证50</td><td>2759.22</td><td class='dn'>-0.20%</td><td>872.31</td><td class='dn'>-8.97%</td><td class='up'>+0.20%</td><td>16.5%</td><td>11.90</td></tr><tr><td class='nm'>沪深300</td><td>3929.50</td><td class='fl'>0.00%</td><td>3110.26</td><td class='dn'>-15.13%</td><td class='up'>+0.74%</td><td>4.4%</td><td>13.17</td></tr><tr><td class='nm'>中证1000</td><td>6064.37</td><td class='up'>+1.17%</td><td>2509.80</td><td class='dn'>-20.16%</td><td class='up'>+9.63%</td><td>17.2%</td><td>35.47</td></tr><tr><td class='nm'>北证50</td><td>796.15</td><td class='up'>+1.83%</td><td>77.02</td><td class='dn'>-44.73%</td><td class='up'>+5.81%</td><td>6.1%</td><td>35.10</td></tr><tr><td class='nm'>中证红利</td><td>5561.79</td><td class='dn'>-0.56%</td><td>414.20</td><td class='up'>+1.05%</td><td class='up'>+1.49%</td><td>55.1%</td><td>9.11</td></tr></tbody></table>
+<p class="note">52周位置 =（收盘 − 52周低）÷（52周高 − 52周低）。<b>位置约束</b>：中证红利是表中唯一年初至今为正（<span class="up">+1.05%</span>）且处 52 周 55.1% 分位的风格；创业板指年初至今 <span class="dn">-30.13%</span>、52周位置仅 3.7%，科创50 位置 11.6% —— 今日属深跌后的低位均值回归，趋势层面尚未扭转。</p>
 
-        <!-- Stats summary panel -->
-        <section class="stats-summary">
-            <div class="stat-pill">
-                <div class="stat-pill-num">47</div>
-                <div class="stat-pill-label">总标的</div>
-            </div>
-            <div class="stat-pill">
-                <div class="stat-pill-num" style="color: #60a5fa;">83%</div>
-                <div class="stat-pill-label">左侧低吸</div>
-            </div>
-            <div class="stat-pill">
-                <div class="stat-pill-num" style="color: #f472b6;">17%</div>
-                <div class="stat-pill-label">右侧确认</div>
-            </div>
-            <div class="stat-pill">
-                <div class="stat-pill-num" style="color: var(--stock-up);">44<span style="color: var(--text-muted); font-size: 0.7rem; font-weight: normal; margin: 0 1px;">/</span><span style="color: var(--stock-down);">3</span></div>
-                <div class="stat-pill-label">红绿比</div>
-            </div>
-        </section>
+<h3>1.2 广度与情绪：三项同向改善，但高度缺席</h3>
+<div class="grid2">
+<div><div id="c_senti" class="chart sm"></div><div class="cap">图2 · 情绪五项对比（12-23 vs 12-24）｜同花顺涨停/跌停池口径</div></div>
+<div><div id="c_ladder" class="chart sm"></div><div class="cap">图3 · 今日涨停连板梯队（62 家）｜东财涨停池 lbc 口径</div></div>
+</div>
+<ul>
+  <li><b>广度</b>：westock 沪深A股口径 2943 涨 / 2383 跌 / 258 平 / 11 停牌，上涨占比 52%；新浪全A 5583 只口径 2943 涨 / 2382 跌 / 258 平（上涨占比 52.71%，涨跌比 0.81）；涨幅 ≥9.8% 共 100 只，跌幅 ≤−9.8% 共 29 只。昨日（12-23）为 717 涨 / 4815 跌、上涨占比 12.84% —— <b>一日翻转</b>。</li>
+  <li><b>参与度</b>：触及涨停 84 家（昨 50，<span class="up">+68.0%</span>）；<b>承接力</b>：封板率 73.81%（64.00% → 73.81%，+9.81pct，分子分母同升，非分母收缩型假改善）；<b>破坏力</b>：跌停 14 家（昨 24，<span class="dn">-41.7%</span>），触及跌停 20 家、封死率 70.00%（昨 75.00%），6 只被买回。</li>
+  <li><b>高度与接力</b>：晋级率 25.0%（8/32，两日涨停池代码交集）；今日 62 家涨停中 54 家为昨涨停池外新面孔（87.1%），最高板仅 3 板（广东鸿图，汽车零部），炸板 23 只。</li>
+</ul>
 
-        <!-- Sort Bar -->
-        <div class="sort-row">
-            <span>共 <span id="visibleCount">0</span> 只标的</span>
-            <div class="sort-options">
-                <button class="sort-btn active" data-sort="change_percent">涨跌幅 <span class="dir-icon">↓</span></button>
-                <button class="sort-btn" data-sort="latest_price">价格 <span class="dir-icon"></span></button>
-                <button class="sort-btn" data-sort="stop_loss_price">止损 <span class="dir-icon"></span></button>
-            </div>
-        </div>
+<h3>1.3 量能：情绪改善与地量的核心背离</h3>
+<div id="c_amt" class="chart sm"></div>
+<div class="cap">图4 · 今日成交额与各周期均值（¥亿）｜均值来源：westock market-overview trade，数据日 12-23</div>
+<p>两市成交 <b>11982.70 亿</b>（腾讯指数快照 5403.69 + 6579.01 与 westock 完全一致；新浪全A含北交所合计 12055.26 亿），较 12-23 的 13110.17 亿缩 <b>1127.47 亿（<span class="dn">-8.60%</span>）</b>；相当于 10 日均值 14427.30 亿的 83.1%、120 日均值 19595.50 亿的 61.2%、250 日均值 23080.50 亿的 51.9%。新华财经称「刷新年内新低」（媒体口径，作为参照，不作为独立事实断言）。个股层面成交额 ≥¥100 亿仅 1 只（中际旭创 ¥108.43 亿），≥¥50 亿 9 只。</p>
 
-        <!-- Card Feed List -->
-        <div class="stocks-list" id="listContainer">
-            <!-- Will be populated dynamically by Javascript -->
-        </div>
+<h3>1.4 行业与主力资金：机器人链集中吸金，红利/消费/电池失血</h3>
+<div class="grid2">
+<div><div id="c_ind" class="chart"></div><div class="cap">图5 · 行业涨跌幅前10 / 后10（%）｜申万口径（westock，124个二级行业）</div></div>
+<div><div id="c_flow" class="chart"></div><div class="cap">图6 · 行业主力净流入/流出前8（¥亿）</div></div>
+</div>
+<table><thead><tr><th>行业</th><th>涨跌幅</th><th>主力净额(¥亿)</th><th>领涨/代表股</th><th>上涨/总数</th></tr></thead><tbody><tr><td class='nm'>自动化设备</td><td class='up'>+4.04%</td><td class='up'>+15.94亿</td><td>绿的谐波(13.53)</td><td>67/84</td></tr><tr><td class='nm'>家电零部件Ⅱ</td><td class='up'>+3.42%</td><td class='up'>+4.39亿</td><td>同星科技(11.11)</td><td>19/29</td></tr><tr><td class='nm'>汽车零部件</td><td class='up'>+3.39%</td><td class='up'>+30.67亿</td><td>斯菱智驱(20.00)</td><td>205/244</td></tr><tr><td class='nm'>电机Ⅱ</td><td class='up'>+2.97%</td><td class='up'>+2.95亿</td><td>三瑞智能(7.13)</td><td>21/26</td></tr><tr><td class='nm'>影视院线</td><td class='up'>+2.73%</td><td class='up'>+4.29亿</td><td>奥飞娱乐(10.06)</td><td>15/19</td></tr><tr><td class='nm'>通用设备</td><td class='up'>+2.67%</td><td class='up'>+19.90亿</td><td>翔楼新材(20.00)</td><td>169/221</td></tr><tr><td class='nm'>汽车服务</td><td class='up'>+2.22%</td><td class='dn'>-0.98亿</td><td>阿尔特(8.48)</td><td>5/9</td></tr><tr><td class='nm'>软件开发</td><td class='up'>+2.12%</td><td class='up'>+15.60亿</td><td>思特奇(11.86)</td><td>108/130</td></tr><tr><td class='nm'>数字媒体</td><td class='up'>+2.10%</td><td class='up'>+2.87亿</td><td>芒果超媒(5.72)</td><td>13/14</td></tr><tr><td class='nm'>消费电子</td><td class='up'>+2.02%</td><td class='up'>+14.42亿</td><td>科森科技(10.00)</td><td>68/91</td></tr><tr><td class='nm'>渔业</td><td class='dn'>-3.11%</td><td class='dn'>-1.61亿</td><td>大湖股份(-1.53)</td><td>0/6</td></tr><tr><td class='nm'>酒店餐饮</td><td class='dn'>-2.26%</td><td class='dn'>-0.82亿</td><td>君亭酒店(0.71)</td><td>1/9</td></tr><tr><td class='nm'>厨卫电器</td><td class='dn'>-1.73%</td><td class='dn'>-0.42亿</td><td>万和电气(0.97)</td><td>4/9</td></tr><tr><td class='nm'>休闲食品</td><td class='dn'>-1.69%</td><td class='dn'>-0.67亿</td><td>ST麦趣(4.66)</td><td>4/22</td></tr><tr><td class='nm'>煤炭开采</td><td class='dn'>-1.67%</td><td class='dn'>-4.62亿</td><td>苏能股份(0.78)</td><td>1/26</td></tr><tr><td class='nm'>油服工程</td><td class='dn'>-1.65%</td><td class='dn'>-0.28亿</td><td>中油工程(0.00)</td><td>0/13</td></tr><tr><td class='nm'>小金属</td><td class='dn'>-1.60%</td><td class='dn'>-9.51亿</td><td>浩通科技(1.91)</td><td>10/27</td></tr><tr><td class='nm'>教育</td><td class='dn'>-1.56%</td><td class='dn'>-0.69亿</td><td>*ST开元(10.08)</td><td>6/17</td></tr><tr><td class='nm'>小家电</td><td class='dn'>-1.48%</td><td class='dn'>-23.12亿</td><td>德豪润达(10.09)</td><td>8/20</td></tr><tr><td class='nm'>综合Ⅱ</td><td class='dn'>-1.48%</td><td class='dn'>-0.40亿</td><td>毅昌科技(1.93)</td><td>3/20</td></tr></tbody></table>
+<p><b>资金总量与结构背离</b>：124 个行业主力净流入合计 <b>-10.43 亿</b>（近乎平衡、微幅净流出），而流入前六——汽车零部件 +30.67、通用设备 +19.90、自动化设备 +15.94、软件开发 +15.60、消费电子 +14.42、半导体 +13.58，合计 <b>+110.11 亿</b>；流出端小家电 −23.12、电池 −11.12、小金属 −9.51、股份制银行 −6.61、白酒 −4.81、煤炭开采 −4.62。<b>结论：不是增量进场，是存量腾挪。</b></p>
+<table><thead><tr><th>行业</th><th>今日主力(¥亿)</th><th>5日累计(¥亿)</th><th>20日累计(¥亿)</th><th>今日涨跌</th></tr></thead><tbody><tr><td class='nm'>汽车零部件</td><td class='up'>+30.67亿</td><td>6.9</td><td>65.8</td><td class='up'>+3.39%</td></tr><tr><td class='nm'>通用设备</td><td class='up'>+19.90亿</td><td>-13.9</td><td>48.3</td><td class='up'>+2.67%</td></tr><tr><td class='nm'>自动化设备</td><td class='up'>+15.94亿</td><td>-31.9</td><td>-1.8</td><td class='up'>+4.04%</td></tr><tr><td class='nm'>软件开发</td><td class='up'>+15.60亿</td><td>14.4</td><td>-26.0</td><td class='up'>+2.12%</td></tr><tr><td class='nm'>消费电子</td><td class='up'>+14.42亿</td><td>-21.9</td><td>-17.8</td><td class='up'>+2.02%</td></tr><tr><td class='nm'>半导体</td><td class='up'>+13.58亿</td><td>-214.4</td><td>54.9</td><td class='up'>+1.01%</td></tr><tr><td class='nm'>医疗服务</td><td class='up'>+10.17亿</td><td>5.5</td><td>-29.1</td><td class='up'>+1.43%</td></tr><tr><td class='nm'>家电零部件Ⅱ</td><td class='up'>+4.39亿</td><td>-5.2</td><td>5.4</td><td class='up'>+3.42%</td></tr><tr><td class='nm'>小家电</td><td class='dn'>-23.12亿</td><td>-15.4</td><td>-56.3</td><td class='dn'>-1.48%</td></tr><tr><td class='nm'>电池</td><td class='dn'>-11.12亿</td><td>-23.0</td><td>-36.3</td><td class='dn'>-0.16%</td></tr><tr><td class='nm'>小金属</td><td class='dn'>-9.51亿</td><td>-1.5</td><td>4.5</td><td class='dn'>-1.60%</td></tr><tr><td class='nm'>股份制银行Ⅱ</td><td class='dn'>-6.61亿</td><td>-10.7</td><td>-81.2</td><td class='dn'>-0.36%</td></tr><tr><td class='nm'>电网设备</td><td class='dn'>-5.50亿</td><td>-30.4</td><td>-28.1</td><td class='up'>+0.03%</td></tr><tr><td class='nm'>农产品加工</td><td class='dn'>-4.95亿</td><td>3.6</td><td>-15.9</td><td class='up'>+0.34%</td></tr><tr><td class='nm'>白酒Ⅱ</td><td class='dn'>-4.81亿</td><td>-0.2</td><td>-8.7</td><td class='dn'>-0.71%</td></tr><tr><td class='nm'>煤炭开采</td><td class='dn'>-4.62亿</td><td>-16.5</td><td>-31.4</td><td class='dn'>-1.67%</td></tr></tbody></table>
+<p class="note">算力硬件链的 5/20 日大流出仍在：元件 5 日 −192.16 亿 / 20 日 −271.98 亿，通信设备 5 日 −260.71 亿 / 20 日 −223.82 亿，两行业合计 5 日 -452.87 亿、20 日 -495.80 亿；但今日合计仅 -6.91 亿 → <b>斜率骤降、边际止血，尚未转为净流入</b>。</p>
 
-        <!-- Empty State -->
-        <div class="empty-state" id="emptyState">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-            <p style="font-size: 0.8rem; margin-top: 0.25rem;">未找到符合条件的股票标的</p>
-        </div>
-    </div>
+<h3>1.5 概念与 ETF：机器人是唯一「涨幅 + 资金」双确认的方向</h3>
+<div class="grid2">
+<div><div id="c_robot" class="chart"></div><div class="cap">图7 · 机器人相关概念：涨跌幅(柱) × 主力净流入(线, ¥亿)</div></div>
+<div><div id="c_etf" class="chart"></div><div class="cap">图8 · 主要 ETF 成交额环比(%) × 今日涨跌幅(%)</div></div>
+</div>
+<table><thead><tr><th>机器人相关概念</th><th>涨跌幅</th><th>主力净额(¥亿)</th><th>成交额(¥亿)</th><th>领涨股</th></tr></thead><tbody><tr><td class='nm'>空心杯电机</td><td class='up'>+9.94%</td><td class='up'>+0.38亿</td><td>44.59</td><td>禾川科技(13.07)</td></tr><tr><td class='nm'>机器人执行器概念</td><td class='up'>+7.65%</td><td class='up'>+19.36亿</td><td>280.00</td><td>恒帅股份(15.23)</td></tr><tr><td class='nm'>华为机器人</td><td class='up'>+7.63%</td><td class='up'>+1.74亿</td><td>61.97</td><td>禾川科技(13.07)</td></tr><tr><td class='nm'>机器人数据采集</td><td class='up'>+5.38%</td><td class='up'>+1.91亿</td><td>67.06</td><td>埃斯顿(7.00)</td></tr><tr><td class='nm'>减速器</td><td class='up'>+4.88%</td><td class='up'>+41.15亿</td><td>736.71</td><td>恒工精密(20.00)</td></tr><tr><td class='nm'>智元机器人</td><td class='up'>+3.70%</td><td class='up'>+9.66亿</td><td>206.14</td><td>恒工精密(20.00)</td></tr><tr><td class='nm'>PLC概念</td><td class='up'>+3.39%</td><td class='up'>+2.50亿</td><td>60.58</td><td>伟创电气(12.85)</td></tr><tr><td class='nm'>人形机器人</td><td class='up'>+3.37%</td><td class='up'>+92.82亿</td><td>2354.05</td><td>翔楼新材(20.00)</td></tr><tr><td class='nm'>物理AI</td><td class='up'>+3.07%</td><td class='up'>+0.38亿</td><td>66.26</td><td>奥比中光-W(6.60)</td></tr><tr><td class='nm'>工业母机</td><td class='up'>+3.05%</td><td class='up'>+11.27亿</td><td>450.12</td><td>恒工精密(20.00)</td></tr></tbody></table>
+<p class="note">概念成分重叠，各概念主力净额<b>不可简单相加</b>；其中「人形机器人」+92.82 亿、「机器人概念」+68.34 亿、「减速器」+41.15 亿、「机器人执行器」+19.36 亿为同向印证。涨停池行业分布亦高度一致：汽车零部 11 家 + 通用设备 11 家 = 22 家，占 62 家的 35.5%。</p>
+<table><thead><tr><th>ETF</th><th>今日额(¥亿)</th><th>昨日额(¥亿)</th><th>额环比</th><th>今日涨跌</th></tr></thead><tbody><tr><td class='nm'>沪深300ETF华泰柏瑞 <span class='code'>sh510300</span></td><td>83.35</td><td>58.32</td><td class='up'>+42.9%</td><td class='up'>+0.07%</td></tr><tr><td class='nm'>科创50ETF华夏 <span class='code'>sh588000</span></td><td>80.18</td><td>80.21</td><td class='fl'>-0.0%</td><td class='up'>+1.44%</td></tr><tr><td class='nm'>创业板ETF易方达 <span class='code'>sz159915</span></td><td>74.45</td><td>85.55</td><td class='dn'>-13.0%</td><td class='up'>+0.53%</td></tr><tr><td class='nm'>黄金ETF华安 <span class='code'>sh518880</span></td><td>34.33</td><td>28.15</td><td class='up'>+21.9%</td><td class='up'>+1.30%</td></tr><tr><td class='nm'>中证1000ETF南方 <span class='code'>sh512100</span></td><td>29.07</td><td>38.45</td><td class='dn'>-24.4%</td><td class='up'>+1.31%</td></tr><tr><td class='nm'>科创芯片ETF嘉实 <span class='code'>sh588200</span></td><td>21.00</td><td>22.53</td><td class='dn'>-6.8%</td><td class='up'>+1.44%</td></tr><tr><td class='nm'>上证50ETF华夏 <span class='code'>sh510050</span></td><td>17.71</td><td>27.85</td><td class='dn'>-36.4%</td><td class='dn'>-0.28%</td></tr><tr><td class='nm'>机器人ETF华夏 <span class='code'>sh562500</span></td><td>13.52</td><td>7.83</td><td class='up'>+72.6%</td><td class='up'>+5.25%</td></tr><tr><td class='nm'>银行ETF华宝 <span class='code'>sh512800</span></td><td>8.96</td><td>11.69</td><td class='dn'>-23.3%</td><td class='dn'>-0.33%</td></tr><tr><td class='nm'>半导体ETF国联安 <span class='code'>sh512480</span></td><td>8.51</td><td>9.77</td><td class='dn'>-13.0%</td><td class='up'>+0.80%</td></tr><tr><td class='nm'>红利低波50ETF南方 <span class='code'>sh515450</span></td><td>2.59</td><td>3.90</td><td class='dn'>-33.7%</td><td class='dn'>-0.39%</td></tr><tr><td class='nm'>金融科技ETF华宝 <span class='code'>sz159851</span></td><td>2.59</td><td>1.79</td><td class='up'>+45.2%</td><td class='up'>+3.52%</td></tr></tbody></table>
+<p class="note">ETF 是当日承接结构的另一个证据：<b>机器人ETF华夏 +72.6% 放量、收涨 +5.25%</b>，沪深300ETF华泰柏瑞 +42.9%、黄金ETF华安 +21.9%、金融科技ETF华宝 +45.2%；而<b>上证50ETF华夏 −36.4%、红利低波50ETF南方 −33.7%、银行ETF华宝 −23.3% 明显缩量收跌</b>。被动/配置型资金同样在做「红利→低位成长」的再平衡，而非全面加仓。</p>
 
-    <!-- Script rendering data -->
-    <script>
-        const initialData = [{"stock_code": "000009", "stock_name": "中国宝安", "trigger_type": "右侧倍量确认", "stop_loss_price": "7.54", "logic_summary": "T-6日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "8.19", "change_amount": "0.09", "change_percent": "+1.11%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000009?fullsize=1", "direction": "up"}, {"stock_code": "000035", "stock_name": "中国天楹", "trigger_type": "左侧支撑低吸", "stop_loss_price": "4.5", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "4.91", "change_amount": "0.09", "change_percent": "+1.87%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000035?fullsize=1", "direction": "up"}, {"stock_code": "000155", "stock_name": "川能动力", "trigger_type": "左侧支撑低吸", "stop_loss_price": "11.41", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "12.49", "change_amount": "0.45", "change_percent": "+3.74%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000155?fullsize=1", "direction": "up"}, {"stock_code": "000573", "stock_name": "粤宏远Ａ", "trigger_type": "左侧支撑低吸", "stop_loss_price": "3.39", "logic_summary": "T-20日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "3.72", "change_amount": "0.12", "change_percent": "+3.33%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000573?fullsize=1", "direction": "up"}, {"stock_code": "000736", "stock_name": "中交发展", "trigger_type": "左侧支撑低吸", "stop_loss_price": "3.99", "logic_summary": "T-7日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "4.5", "change_amount": "0.14", "change_percent": "+3.21%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000736?fullsize=1", "direction": "up"}, {"stock_code": "000862", "stock_name": "银星能源", "trigger_type": "左侧支撑低吸", "stop_loss_price": "5.37", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "5.92", "change_amount": "0.38", "change_percent": "+6.86%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000862?fullsize=1", "direction": "up"}, {"stock_code": "000899", "stock_name": "赣能股份", "trigger_type": "左侧支撑低吸", "stop_loss_price": "10.07", "logic_summary": "T-15日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "11.04", "change_amount": "0.12", "change_percent": "+1.10%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000899?fullsize=1", "direction": "up"}, {"stock_code": "000933", "stock_name": "神火股份", "trigger_type": "左侧支撑低吸", "stop_loss_price": "24.74", "logic_summary": "T-20日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "27.34", "change_amount": "0.51", "change_percent": "+1.90%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000933?fullsize=1", "direction": "up"}, {"stock_code": "000989", "stock_name": "九芝堂", "trigger_type": "右侧倍量确认", "stop_loss_price": "8.94", "logic_summary": "T-19日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "9.5", "change_amount": "0.02", "change_percent": "+0.21%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ000989?fullsize=1", "direction": "up"}, {"stock_code": "001328", "stock_name": "登康口腔", "trigger_type": "右侧倍量确认", "stop_loss_price": "28.48", "logic_summary": "T-9日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "31.1", "change_amount": "0.44", "change_percent": "+1.44%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ001328?fullsize=1", "direction": "up"}, {"stock_code": "001369", "stock_name": "双欣材料", "trigger_type": "左侧支撑低吸", "stop_loss_price": "12.09", "logic_summary": "T-15日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "13.29", "change_amount": "0.56", "change_percent": "+4.40%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ001369?fullsize=1", "direction": "up"}, {"stock_code": "001376", "stock_name": "百通能源", "trigger_type": "左侧支撑低吸", "stop_loss_price": "10.0", "logic_summary": "T-8日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "12.13", "change_amount": "1.1", "change_percent": "+9.97%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ001376?fullsize=1", "direction": "up"}, {"stock_code": "001382", "stock_name": "新亚电缆", "trigger_type": "左侧支撑低吸", "stop_loss_price": "16.14", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "17.47", "change_amount": "0.49", "change_percent": "+2.89%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ001382?fullsize=1", "direction": "up"}, {"stock_code": "002127", "stock_name": "南极电商", "trigger_type": "右侧倍量确认", "stop_loss_price": "3.02", "logic_summary": "T-16日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "3.19", "change_amount": "0.0", "change_percent": "+0.00%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002127?fullsize=1", "direction": "up"}, {"stock_code": "002265", "stock_name": "建设工业", "trigger_type": "左侧支撑低吸", "stop_loss_price": "17.6", "logic_summary": "T-10日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "20.55", "change_amount": "1.57", "change_percent": "+8.27%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002265?fullsize=1", "direction": "up"}, {"stock_code": "002270", "stock_name": "华明装备", "trigger_type": "左侧支撑低吸", "stop_loss_price": "18.36", "logic_summary": "T-9日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "20.3", "change_amount": "0.13", "change_percent": "+0.64%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002270?fullsize=1", "direction": "up"}, {"stock_code": "002286", "stock_name": "保龄宝", "trigger_type": "左侧支撑低吸", "stop_loss_price": "7.46", "logic_summary": "T-7日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "8.19", "change_amount": "0.19", "change_percent": "+2.37%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002286?fullsize=1", "direction": "up"}, {"stock_code": "002292", "stock_name": "奥飞娱乐", "trigger_type": "左侧支撑低吸", "stop_loss_price": "7.46", "logic_summary": "T-9日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "8.43", "change_amount": "0.28", "change_percent": "+3.44%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002292?fullsize=1", "direction": "up"}, {"stock_code": "002310", "stock_name": "东方新能", "trigger_type": "左侧支撑低吸", "stop_loss_price": "2.17", "logic_summary": "T-8日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "2.53", "change_amount": "0.05", "change_percent": "+2.02%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002310?fullsize=1", "direction": "up"}, {"stock_code": "002339", "stock_name": "积成电子", "trigger_type": "左侧支撑低吸", "stop_loss_price": "6.74", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "7.45", "change_amount": "0.23", "change_percent": "+3.19%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002339?fullsize=1", "direction": "up"}, {"stock_code": "002358", "stock_name": "森源电气", "trigger_type": "左侧支撑低吸", "stop_loss_price": "5.38", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "5.75", "change_amount": "0.16", "change_percent": "+2.86%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002358?fullsize=1", "direction": "up"}, {"stock_code": "002523", "stock_name": "天桥起重", "trigger_type": "左侧支撑低吸", "stop_loss_price": "3.13", "logic_summary": "T-18日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "3.38", "change_amount": "0.1", "change_percent": "+3.05%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002523?fullsize=1", "direction": "up"}, {"stock_code": "002545", "stock_name": "东方铁塔", "trigger_type": "左侧支撑低吸", "stop_loss_price": "17.58", "logic_summary": "T-12日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "18.92", "change_amount": "0.45", "change_percent": "+2.44%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002545?fullsize=1", "direction": "up"}, {"stock_code": "002695", "stock_name": "煌上煌", "trigger_type": "右侧倍量确认", "stop_loss_price": "9.87", "logic_summary": "T-4日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "11.29", "change_amount": "0.5", "change_percent": "+4.63%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002695?fullsize=1", "direction": "up"}, {"stock_code": "002889", "stock_name": "东方嘉盛", "trigger_type": "左侧支撑低吸", "stop_loss_price": "10.98", "logic_summary": "T-8日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "12.32", "change_amount": "0.33", "change_percent": "+2.75%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ002889?fullsize=1", "direction": "up"}, {"stock_code": "300006", "stock_name": "莱美药业", "trigger_type": "右侧倍量确认", "stop_loss_price": "4.73", "logic_summary": "T-12日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "5.35", "change_amount": "0.24", "change_percent": "+4.70%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ300006?fullsize=1", "direction": "up"}, {"stock_code": "300107", "stock_name": "建新股份", "trigger_type": "左侧支撑低吸", "stop_loss_price": "5.87", "logic_summary": "T-18日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "6.54", "change_amount": "0.21", "change_percent": "+3.32%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ300107?fullsize=1", "direction": "up"}, {"stock_code": "300510", "stock_name": "金冠股份", "trigger_type": "左侧支撑低吸", "stop_loss_price": "3.29", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "3.55", "change_amount": "0.14", "change_percent": "+4.11%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ300510?fullsize=1", "direction": "up"}, {"stock_code": "300559", "stock_name": "佳发教育", "trigger_type": "左侧支撑低吸", "stop_loss_price": "10.12", "logic_summary": "T-5日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "11.42", "change_amount": "-0.07", "change_percent": "-0.61%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SZ300559?fullsize=1", "direction": "down"}, {"stock_code": "600032", "stock_name": "浙江新能", "trigger_type": "左侧支撑低吸", "stop_loss_price": "6.95", "logic_summary": "T-14日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "7.65", "change_amount": "0.31", "change_percent": "+4.22%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600032?fullsize=1", "direction": "up"}, {"stock_code": "600173", "stock_name": "卧龙新能", "trigger_type": "左侧支撑低吸", "stop_loss_price": "5.8", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "6.3", "change_amount": "0.08", "change_percent": "+1.29%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600173?fullsize=1", "direction": "up"}, {"stock_code": "600199", "stock_name": "金种子酒", "trigger_type": "左侧支撑低吸", "stop_loss_price": "7.08", "logic_summary": "T-8日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "8.09", "change_amount": "0.03", "change_percent": "+0.37%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600199?fullsize=1", "direction": "up"}, {"stock_code": "600268", "stock_name": "国电南自", "trigger_type": "左侧支撑低吸", "stop_loss_price": "10.57", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "11.25", "change_amount": "0.05", "change_percent": "+0.45%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600268?fullsize=1", "direction": "up"}, {"stock_code": "600475", "stock_name": "华光环能", "trigger_type": "左侧支撑低吸", "stop_loss_price": "12.85", "logic_summary": "T-6日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "14.58", "change_amount": "-0.03", "change_percent": "-0.21%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600475?fullsize=1", "direction": "down"}, {"stock_code": "600550", "stock_name": "保变电气", "trigger_type": "左侧支撑低吸", "stop_loss_price": "11.01", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "12.0", "change_amount": "0.19", "change_percent": "+1.61%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600550?fullsize=1", "direction": "up"}, {"stock_code": "600685", "stock_name": "中船防务", "trigger_type": "左侧支撑低吸", "stop_loss_price": "25.18", "logic_summary": "T-20日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "27.06", "change_amount": "0.94", "change_percent": "+3.60%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600685?fullsize=1", "direction": "up"}, {"stock_code": "600698", "stock_name": "湖南天雁", "trigger_type": "左侧支撑低吸", "stop_loss_price": "6.2", "logic_summary": "T-11日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "7.22", "change_amount": "0.66", "change_percent": "+10.06%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600698?fullsize=1", "direction": "up"}, {"stock_code": "600702", "stock_name": "舍得酒业", "trigger_type": "左侧支撑低吸", "stop_loss_price": "34.8", "logic_summary": "T-6日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "38.05", "change_amount": "0.07", "change_percent": "+0.18%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600702?fullsize=1", "direction": "up"}, {"stock_code": "600850", "stock_name": "电科数字", "trigger_type": "左侧支撑低吸", "stop_loss_price": "14.26", "logic_summary": "T-8日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "15.56", "change_amount": "0.13", "change_percent": "+0.84%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH600850?fullsize=1", "direction": "up"}, {"stock_code": "601026", "stock_name": "道生天合", "trigger_type": "左侧支撑低吸", "stop_loss_price": "14.54", "logic_summary": "T-14日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "15.24", "change_amount": "0.28", "change_percent": "+1.87%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH601026?fullsize=1", "direction": "up"}, {"stock_code": "601616", "stock_name": "广电电气", "trigger_type": "左侧支撑低吸", "stop_loss_price": "3.32", "logic_summary": "T-6日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "3.74", "change_amount": "0.07", "change_percent": "+1.91%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH601616?fullsize=1", "direction": "up"}, {"stock_code": "601865", "stock_name": "福莱特", "trigger_type": "右侧倍量确认", "stop_loss_price": "11.08", "logic_summary": "T-4日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "11.18", "change_amount": "-0.57", "change_percent": "-4.85%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH601865?fullsize=1", "direction": "down"}, {"stock_code": "603057", "stock_name": "紫燕食品", "trigger_type": "左侧支撑低吸", "stop_loss_price": "20.35", "logic_summary": "T-7日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "23.03", "change_amount": "0.77", "change_percent": "+3.46%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH603057?fullsize=1", "direction": "up"}, {"stock_code": "603376", "stock_name": "大明电子", "trigger_type": "左侧支撑低吸", "stop_loss_price": "23.93", "logic_summary": "T-6日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "26.26", "change_amount": "0.58", "change_percent": "+2.26%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH603376?fullsize=1", "direction": "up"}, {"stock_code": "603382", "stock_name": "海阳科技", "trigger_type": "左侧支撑低吸", "stop_loss_price": "16.84", "logic_summary": "T-6日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "20.0", "change_amount": "1.82", "change_percent": "+10.01%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH603382?fullsize=1", "direction": "up"}, {"stock_code": "605189", "stock_name": "富春染织", "trigger_type": "左侧支撑低吸", "stop_loss_price": "14.55", "logic_summary": "T-17日涨停放量，天量后缩量回踩，今日回踩20日线企稳。", "latest_price": "16.78", "change_amount": "1.03", "change_percent": "+6.54%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH605189?fullsize=1", "direction": "up"}, {"stock_code": "688151", "stock_name": "华强科技", "trigger_type": "右侧倍量确认", "stop_loss_price": "15.32", "logic_summary": "T-10日涨停放量，天量后缩量回踩，今日倍量站上5日线。", "latest_price": "17.44", "change_amount": "1.03", "change_percent": "+6.28%", "update_time": "2026-08-10 16:34", "xueqiu_url": "https://xueqiu.com/S/SH688151?fullsize=1", "direction": "up"}];
+<h3>1.6 个股结构：涨停与跌停两端</h3>
+<div class="grid2">
+<div><table><thead><tr><th>涨停成交额前12</th><th>行业</th><th>额(¥亿)</th><th>连板</th></tr></thead><tbody><tr><td class='nm'>东方海洋</td><td>农产品加</td><td>50.43</td><td>2</td></tr><tr><td class='nm'>双环传动</td><td>汽车零部</td><td>27.72</td><td>1</td></tr><tr><td class='nm'>斯菱智驱</td><td>汽车零部</td><td>25.05</td><td>1</td></tr><tr><td class='nm'>东信和平</td><td>通信设备</td><td>21.90</td><td>2</td></tr><tr><td class='nm'>模塑科技</td><td>汽车零部</td><td>16.93</td><td>1</td></tr><tr><td class='nm'>海洋王</td><td>照明设备</td><td>16.82</td><td>1</td></tr><tr><td class='nm'>雷赛智能</td><td>自动化设</td><td>15.09</td><td>1</td></tr><tr><td class='nm'>宁波东力</td><td>通用设备</td><td>14.92</td><td>1</td></tr><tr><td class='nm'>柯力传感</td><td>通用设备</td><td>12.85</td><td>1</td></tr><tr><td class='nm'>北特科技</td><td>汽车零部</td><td>12.21</td><td>1</td></tr><tr><td class='nm'>光洋股份</td><td>汽车零部</td><td>10.50</td><td>1</td></tr><tr><td class='nm'>银轮股份</td><td>汽车零部</td><td>10.05</td><td>1</td></tr></tbody></table></div>
+<div><table><thead><tr><th>跌停成交额前8</th><th>行业</th><th>额(¥亿)</th></tr></thead><tbody><tr><td class='nm'>九阳股份</td><td>小家电</td><td>52.20</td></tr><tr><td class='nm'>中创环保</td><td>环保设备</td><td>8.33</td></tr><tr><td class='nm'>众泰汽车</td><td>乘用车</td><td>2.97</td></tr><tr><td class='nm'>三星新材</td><td>家电零部</td><td>1.53</td></tr><tr><td class='nm'>盈新发展</td><td>房地产开</td><td>1.19</td></tr><tr><td class='nm'>中公教育</td><td>教育</td><td>0.60</td></tr><tr><td class='nm'>栖霞建设</td><td>房地产开</td><td>0.58</td></tr><tr><td class='nm'>东华能源</td><td>炼化及贸</td><td>0.28</td></tr></tbody></table></div>
+</div>
+<p class="note">九阳股份单只跌停成交 ¥52.20 亿，占东财跌停池 14 只成交额的大头，属消费端大票清算；涨停端东方海洋 ¥50.43 亿为首板（农产品加工，非机器人主线），双环传动 ¥27.72 亿、斯菱智驱 ¥25.05 亿、模塑科技 ¥16.93 亿为机器人链核心成交。</p>
 
-        let currentFilter = 'all';
-        let searchQuery = '';
-        let sortColumn = 'change_percent'; // default sort column
-        let sortDirection = 'desc'; // default sort direction
+<h3>1.7 消息面（严格区分一手来源与媒体转述）</h3>
+<table><thead><tr><th>事项</th><th>层级</th><th>要点与对盘面含义</th></tr></thead><tbody>
+<tr><td>宇树科技 G1-D 部署汽配工厂</td><td><span class="tag t-low">企业官方一手</span></td><td>12/23 晚宇树科技官方微信公众号披露：G1-D 双臂人形机器人在汽配工厂承担多任务上下料，阶段性试点验证操作精度/速度/寿命基本满足工位要求；公司同时提示工业落地仍处早期。<b>今日机器人链最直接的产业落地催化，属真实订单/场景证据。</b></td></tr>
+<tr><td>《国家人形机器人产业标准体系建设指南（2026版）》</td><td><span class="tag t-low">工信部等九部门一手</span></td><td>工信部联科〔2026〕285号，12/10 成文、<b>12/18 对外发布</b>（gov.cn / miit.gov.cn）：到 2028 年完成至少 100 项关键标准。注意时间差：<b>属 12/18 旧闻被再次交易，不是当日新增催化</b>。</td></tr>
+<tr><td>英伟达 SuperSONIC / Figure「The Loop」</td><td><span class="tag t-mid">财经媒体转述</span></td><td>未见英伟达官网技术博客原文，披露层级弱于宇树官微；作为海外情绪共振，不作为已证实的一手事实。</td></tr>
+<tr><td>《2026年出口管制现代化法案》S.6088</td><td><span class="tag t-low">国会进程/商务部回应一手</span> <span class="tag t-mid">特朗普表态媒体转述</span></td><td>12/20 参院一致同意、12/21 众院 331:0 通过，12/21 送交特朗普，签署或否决期限 <b>2027-01-01</b>；商务部 12/22 答记者问（mofcom.gov.cn）表态「如美方一意孤行，中方必将坚决反制」。12/24 特朗普对 WSJ 称「应仅限制 Blackwell 及未来最先进芯片」（路透/WSJ 转述）——<b>截至收盘未签署亦未否决，不得按「管制解除」定价</b>。</td></tr>
+<tr><td>中际旭创投资者关系活动记录表</td><td><span class="tag t-low">上市公司披露一手</span></td><td>12/24 盘前：基本所有客户已给 2027 年需求指引、绝大部分已下单，<b>未看到客户调整或砍单已下订单</b>；在手订单含 800G/1.6T 及 2027H2 的 NPO/XPO。股价连跌 4 日后翻红 <span class="up">+0.47%</span>、成交 ¥108.43 亿居全A第一，但新易盛 <span class="dn">−1.01%</span>、天孚通信 <span class="dn">−2.86%</span> → <b>个体事实未转化为链条定价权</b>。公司声明不代表盈利预测。</td></tr>
+<tr><td>国内政策与数据</td><td><span class="tag t-low">部委一手</span></td><td>国资委 12/23–24 央企负责人会议：1–11 月央企利润总额 ¥2.4 万亿、资产总额首破百万亿；住建部全国住房城乡建设工作会议：2027 年「努力稳住房地产市场」、有序推进现房销售；发改委：12/24 24 时起汽柴油每吨下调 ¥275 / ¥270；商务部 12/24 发布《2026年美国履行世贸组织规则义务情况报告》。</td></tr>
+<tr><td>海外宏观与事件窗口</td><td><span class="tag t-low">BEA/劳工部一手</span></td><td>12/23 美国 11 月核心 PCE 同比 +3.4%（三年新高）、三季度 GDP 终值 +4.3%、初请 18.1 万；12/24 港股半日市、美股提前休市，<b>12/25 港美股圣诞休市（A股孤市）、09:20 有 ¥4000 亿 1 年期 MLF 到期</b>；12/27 公布 1–11 月工业企业利润。</td></tr>
+</tbody></table>
 
-        const listContainer = document.getElementById('listContainer');
-        const emptyState = document.getElementById('emptyState');
-        const searchInput = document.getElementById('searchInput');
-        const visibleCount = document.getElementById('visibleCount');
+<h3>1.8 口径核对（去伪存真）</h3>
+<table><thead><tr><th>指标</th><th>多源并列</th><th>本报告统一口径</th></tr></thead><tbody>
+<tr><td>涨停 / 跌停家数</td><td>westock changedist：66 / 31；同花顺 limit_up_count：62 / 14；东财 push2ex 池：62 / 14；新浪 ≥9.8% / ≤−9.8%：100 / 29</td><td><b>主口径取同花顺/东财一致的 62 / 14</b>（用于封板率、梯队与晋级计算）；westock 的 66/31 作为沪深A股快照口径单列，不与池子混用。差异源于涨幅阈值、ST/北交所及「收在涨停价」的收录规则不同。</td></tr>
+<tr><td>两市成交额</td><td>腾讯指数快照 5403.69+6579.01=11982.70 亿；westock changedist 11982.70 亿；新浪全A 12055.26 亿；新华财经「1.2万亿」</td><td><b>沪深两市 11982.70 亿</b>；新浪含北交所等全A口径另列。</td></tr>
+<tr><td>封板率 / 跌停封死率</td><td>同花顺 today：涨停 62、触及 84、炸板 22、封板率 73.81%；跌停 14、触及 20、封死率 70.00%</td><td>62+22=84、14+6=20 两项闭合，采用同花顺口径；昨日 64.00% / 75.00% 同源。</td></tr>
+<tr><td>晋级率</td><td>东财 12/23 涨停池 32 条含重复（去重仅 22）；同花顺 12/23 涨停池 32 只唯一</td><td><b>同花顺昨涨停池 32 ∩ 今东财涨停池 62 = 8 只，晋级率 25.0%</b>；与今连板 8 只完全闭合。</td></tr>
+<tr><td>期指持仓 / 龙虎榜</td><td>westock lhb 当日返回「未找到市场数据」，东财 datacenter 龙虎榜返回空</td><td><b>未取到，不补写</b>（显式缺项）。</td></tr>
+</tbody></table>
+</section>
 
-        // Initial Render
-        renderList();
+<section>
+<h2 class="sec">二、拆清捋顺、摆正关系：根 / 枝 / 关键背离</h2>
+<div class="chain">
+<span class="node">外部冲击钝化（S.6088 未签署 + 特朗普表态）</span><span class="arrow">→</span>
+<span class="node">算力硬件链流出斜率骤降（5日 -452.87 → 今 -6.91）</span><span class="arrow">→</span>
+<span class="node">资金腾挪至低位机器人链（宇树落地 + 标准体系再交易）</span><span class="arrow">→</span>
+<span class="node">广度修复 + 红利/消费回吐</span><span class="arrow">⇄</span>
+<span class="node">量能不配合（11982.70 亿，51.9% 250日均）</span>
+</div>
+<div class="grid3">
+<div class="box"><h4><span class="tag t-root">根 · 主要矛盾</span>存量资金的结构换道</h4><p>在全市场主力合计仅 <b>-10.43 亿</b>、两市缩量 1127.47 亿的约束下，资金把「受外部压制 + 前期拥挤」的算力硬件与「高位防御」的红利/消费，换成「有产业落地 + 位置极低」的人形机器人链。<b>换道决定了指数分化、广度翻转、ETF 冷热与情绪改善的全部主要特征。</b></p></div>
+<div class="box"><h4><span class="tag t-branch">枝 · 次要矛盾与派生</span>事件窗口 / 消费清算 / 高度不足</h4><ul><li>S.6088 签署期限 2027-01-01、12/25 境外休市与 ¥4000 亿 MLF 到期 → 抑制增量；</li><li>九阳股份跌停 ¥52.20 亿、小家电 −23.12 亿 → 消费端大票清算；</li><li>首板占 87.1%、最高 3 板、晋级率 25.0% → 派生出「有宽度无高度」。</li></ul></div>
+<div class="box"><h4><span class="tag t-div">关键背离 · 结论边界</span>四组不可忽略的反向信号</h4><ol><li>情绪三项同向改善 vs 成交额 51.9% 250日均值；</li><li>机器人概念 +92.82 亿 vs 全市场主力 -10.43 亿；</li><li>中际旭创订单未砍（一手）+ ¥108.43 亿成交 vs 通信设备/元件仍净流出 -6.91 亿；</li><li>中证红利 YTD +1.05%、52周 55.1% vs 创业板 YTD −30.13%、52周 3.7%。</li></ol></div>
+</div>
+<p><b>两条量化验证式（代入数值）</b>：</p>
+<ol>
+  <li><b>主力净流出集中度 / 换道强度</b> = 流入前六行业合计 ÷ 两市成交额 = (30.67+19.90+15.94+15.60+14.42+13.58) ÷ 11982.70 = <b>0.92%</b>；而 124 行业主力净额合计仅 −10.43 亿 → 流入不是净增量，而是对抬轿端的等额抽血。</li>
+  <li><b>情绪修复的「分母体检」</b> = 封板率 62 ÷ 84 = <b>73.81%</b>，分子（62 vs 32，<span class="up">+93.8%</span>）与分母（84 vs 50，<span class="up">+68.0%</span>）同升，故 <b>不是分母收缩型假改善</b>；但涨停中首板 54/62 = <b>87.1%</b>、晋级 8/32 = <b>25.0%</b>，说明修复只发生在「宽度/首日」层，未发生在「高度/接力」层。</li>
+</ol>
+</section>
 
-        // Search Input handler
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value.trim().toLowerCase();
-            renderList();
-        });
+<section>
+<h2 class="sec">三、抓主要矛盾（四问）</h2>
+<table><thead><tr><th style="width:120px">四问</th><th>回答与判据</th></tr></thead><tbody>
+<tr><td><b>抓得准</b></td><td><b>机器人产业链的存量集中</b>是唯一能同时解释最多现象的部位：概念端「人形机器人」+92.82 亿 / 涨 3.37%、「减速器」+41.15 亿 / 涨 4.88%、「机器人执行器」+19.36 亿 / 涨 7.65%；行业端汽车零部件 +30.67 亿 / +3.39%、通用设备 +19.90 亿 / +2.67%、自动化设备 +15.94 亿 / +4.04%（自动化设备领涨全市场）；涨停端汽车零部 11 + 通用设备 11 = 22 只占 35.5%；ETF 端机器人ETF华夏放量 +72.6%、涨 +5.25%。<b>资金集中度、涨幅集中度、涨停集中度三口径交叉印证。</b></td></tr>
+<tr><td><b>抓得狠</b></td><td>只盯 5 个核心验证指标，不被「涨停 62 家」「指数翻红」「中际旭创订单澄清」「1.2 万亿地量见底」带偏：<br>① 两市成交额能否回到 <b>¥1.35 万亿+</b>（10日均值 1.44 万亿）；<br>② 机器人链连板数与晋级率（今 8 连板 / 25.0% / 最高 3 板）；<br>③ 元件+通信设备主力净额能否由负转正（今 -6.91 亿 vs 5日 -452.87 亿）；<br>④ 机器人ETF华夏成交额能否守住 ¥13 亿+（今 ¥13.52 亿）；<br>⑤ 全市场封板率能否守住 70%（今 73.81%）。</td></tr>
+<tr><td><b>顾得全</b></td><td>次要矛盾的反向激化路径：<b>(a)</b> S.6088 在 2027-01-01 前签署/否决落地——若签署，算力硬件链可能二次杀跌并虹吸机器人链资金；若否决但国会推翻否决博弈延续，波动仍大。<b>(b)</b> 12/25 港美股全天休市、A股孤市 + ¥4000 亿 MLF 到期，假期流动性放大单日波动。<b>(c)</b> 机器人首板占 87.1%、仅 1 只 3 板，若次日无 2–3 板梯队则「一日游」风险高；炸板池前列已有汽车零部件（万向钱潮 ¥21.75 亿、继峰股份 ¥12.10 亿），链内分歧已现。<b>(d)</b> 12/27 工业企业利润为下一个基本面检验窗口。</td></tr>
+<tr><td><b>跟得上</b></td><td><b>成为主要矛盾的条件</b>：宇树 G1-D 落地（一手）、工信部标准体系（12/18 旧闻再交易）、算力硬件 5 日 −452.87 亿后边际止血、两市地量、成长指数处 52 周低位。<br><b>转移判据</b>：若次日机器人晋级率 &lt;15% 且主力净流入回落至 ¥30 亿以下、同时元件+通信设备单日主力净流入 &gt;¥50 亿且两市放量至 ¥1.4 万亿+ → 主要矛盾转回「算力硬件链修复」；若两市继续缩至 ¥1.1 万亿以下且跌停回升 ≥25 只 → 主要矛盾转为「流动性收缩式下跌」。</td></tr>
+</tbody></table>
+</section>
 
-        // Tab button handlers
-        document.querySelectorAll('.tab-item').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                currentFilter = e.target.dataset.filter;
-                renderList();
-            });
-        });
+<section>
+<h2 class="sec">四、把握发展（平衡 · 阶段 · 时机）</h2>
+<div class="grid3">
+<div class="box"><h4>平衡：三种平衡法中的哪一种</h4><p>今日是<b>「促低就高」为主、辅以「压高就低」</b>：低位机器人有真实产业落地（宇树 G1-D 汽配工厂试点、标准体系），属「促低」；红利/银行/白酒/煤炭回吐属「压高」。<b>更健康的新平衡需要真实证据</b>：机器人链走出 2–3 板梯队 + 订单/业绩持续披露 + 成交额回到 ¥1.35 万亿以上；仅凭首板扩散与存量腾挪不足以确立。</p></div>
+<div class="box"><h4>阶段：连续性与边界</h4><p>12-23 是「外部冲击下的算力硬件估值重估 + 普跌」（717涨/4815跌、1.31万亿）；12-24 是「冲击边际钝化 + 资金换道低位成长」（2943涨/2382跌、1.198万亿）。<b>定位在「缩量结构再平衡 / 主线与高度待确认」阶段</b>，与昨日同一调整周期的连续演进；<b>不跳过 S.6088 落地与放量确认直接宣布反转</b>。</p></div>
+<div class="box"><h4>时机：量能与广度双确认阈值</h4><p>不构成信号：仅「地量」或仅「涨停潮」单独出现。<br><b>双确认阈值</b>：两市成交额 ≥¥1.35 万亿（较今日 +12.7%）<b>且</b>上涨占比 ≥55%、机器人连板 ≥12 只且最高 ≥4 板 → 确认新阶段启动；反之若成交额 &lt;¥1.1 万亿且封板率跌破 60% → 确认为一日游式脉冲。</p></div>
+</div>
+</section>
 
-        // Sorting handlers
-        document.querySelectorAll('.sort-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const col = btn.dataset.sort;
-                
-                // Clear directions on other buttons
-                document.querySelectorAll('.sort-btn').forEach(b => {
-                    if (b !== btn) {
-                        b.classList.remove('active');
-                        const icon = b.querySelector('.dir-icon');
-                        if (icon) icon.textContent = '';
-                    }
-                });
+<section>
+<h2 class="sec">五、对立统一防片面（逐条自查）</h2>
+<ol>
+  <li><b>是否因指数翻红、涨停 62 家而忽略个股与量能约束？</b> 是，须显式纠偏：两市 11982.70 亿仅为 250 日均值的 51.9%，主要指数年初至今仍普遍深跌（上证 −9.70%、创业板 −30.13%、北证50 −44.73%），涨停首板占 87.1%，最高仅 3 板。</li>
+  <li><b>是否因缩量而忽略承接与产业落地？</b> 否：情绪三项同向改善（触板 +68.0%、封板率 +9.81pct、跌停 −41.7%），封板率为分子分母同升的真改善，叠加宇树 G1-D 落地一手证据，不能简单读作「弱势反抽」。</li>
+  <li><b>是否把单一外部事件推向两个极端？</b> 否：S.6088 已过会但<b>未签署亦未否决</b>，特朗普表态仅媒体转述；中方尚未批准任何 H200 订单（路透）；中际旭创订单未砍属公司口径且明确不代表盈利预测 —— 「全面禁售」与「管制解除」两端均不成立。</li>
+  <li><b>是否把历史经验（1.2万亿地量/年内新低）当成见底定律？</b> 否：地量只说明分歧收敛与观望，今日买盘是存量换道而非增量入场，且 12/25 境外休市与 MLF 到期在前，地量不自动等于企稳。</li>
+</ol>
+</section>
 
-                btn.classList.add('active');
-                
-                if (sortColumn === col) {
-                    sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
-                } else {
-                    sortColumn = col;
-                    sortDirection = 'desc'; // default to desc for stock stats
-                }
-                
-                const icon = btn.querySelector('.dir-icon');
-                if (icon) icon.textContent = sortDirection === 'asc' ? '↑' : '↓';
-                
-                renderList();
-            });
-        });
+<section>
+<h2 class="sec">六、方法具体落实：可证伪观察表</h2>
+<table><thead><tr><th>观察项</th><th>当前基准（2026-12-24）</th><th>转折确认条件</th><th>若不满足的含义</th></tr></thead><tbody>
+<tr><td><b>量能</b></td><td>两市 ¥11982.70 亿（−1127.47 亿 / −8.60%，250日均 51.9%）</td><td>次日 ≥¥13500 亿且上涨占比 ≥55%</td><td>&lt;¥11000 亿 ⇒ 存量博弈延续，机器人扩散缺乏承接</td></tr>
+<tr><td><b>主要矛盾部位（机器人链）</b></td><td>人形机器人概念 +92.82 亿 / +3.37%；涨停 62 家中汽车零部 11 + 通用设备 11；首板 54、连板 8、最高 3 板、晋级率 25.0%</td><td>晋级率 ≥35%、连板 ≥12 只且最高 ≥4 板；概念主力净流入维持 ≥¥50 亿</td><td>晋级率 &lt;15% 且净流入 &lt;¥30 亿 ⇒ 首日扩散一日游，主要矛盾转移</td></tr>
+<tr><td><b>事件窗口</b></td><td>S.6088 已送交特朗普，签署/否决截止 2027-01-01；12/25 港美股休市、¥4000 亿 MLF 到期；12/27 工业企业利润</td><td>法案明确否决或签署后利空出尽且算力链放量收红；MLF 续作/净投放超预期</td><td>签署生效且商务部反制落地 ⇒ 算力硬件二次冲击，风险偏好再压缩</td></tr>
+<tr><td><b>防御端质量</b></td><td>中证红利 −0.56%（YTD +1.05%、52周 55.1%）；红利低波50ETF −0.39% / 缩量 −33.7%；银行ETF −0.33%；小家电 −23.12 亿、九阳股份跌停 ¥52.20 亿</td><td>红利缩量止跌、消费端大票跌停消失且主力净流出收敛至 ¥10 亿内</td><td>红利继续放量下跌 ⇒ 防御盘被强制腾挪，指数下行风险上升</td></tr>
+<tr><td><b>「促低就高」验证</b></td><td>宇树 G1-D 汽配工厂落地（一手、明确提示早期）；工信部标准指南 12/18 旧闻再交易</td><td>链内新增可核验订单/产线数据，或中报/年报订单兑现；机器人ETF华夏成交额 ≥¥13 亿</td><td>仅剩概念扩散而无新增产业证据 ⇒ 定位为政策/事件驱动的估值修复，非业绩周期</td></tr>
+<tr><td><b>算力硬件链止血</b></td><td>元件+通信设备今日合计 −6.91 亿（5日 −452.87 亿、20日 −495.80 亿）；中际旭创 +0.47% / ¥108.43 亿，新易盛 −1.01%</td><td>两行业单日主力合计转正且 &gt;¥50 亿、板块内涨跌同步修复</td><td>再度单日净流出 &gt;¥50 亿 ⇒ 昨日主要矛盾重新主导全局</td></tr>
+</tbody></table>
+</section>
 
-        function renderList() {
-            // Filter
-            let filtered = initialData.filter(row => {
-                const matchesTab = currentFilter === 'all' || row.trigger_type === currentFilter;
-                const matchesSearch = row.stock_code.includes(searchQuery) || 
-                                      row.stock_name.toLowerCase().includes(searchQuery);
-                return matchesTab && matchesSearch;
-            });
+<section>
+<h2 class="sec">七、风险等级分类（依据：政策 / 资金 / 估值 / 筹码 / 位置）</h2>
+<table><thead><tr><th style="width:90px">风险等级</th><th>方向</th><th>依据与边界</th></tr></thead><tbody>
+<tr><td><span class="tag t-low">低</span></td><td>机器人核心零部件（减速器 / 执行器 / 汽车零部 / 自动化设备）</td><td>一手产业落地（宇树 G1-D）+ 政策标准（工信部 12/18）+ 资金集中（人形机器人 +92.82 亿、减速器 +41.15 亿）+ 板块位置偏低；<b>边界风险</b>：首板占 87.1%、最高 3 板、无高度接力，短期拥挤度上升快，且公司自身提示工业落地仍处早期。</td></tr>
+<tr><td><span class="tag t-mid">中</span></td><td>算力硬件 / 光模块 / 半导体 / 消费电子</td><td>5/20 日大额流出后今日边际止血（元件+通信设备 −6.91 亿），中际旭创 2027 订单未砍为一手证据，半导体 +13.58 亿、消费电子 +14.42 亿；<b>边界风险</b>：S.6088 未签署、中方尚未批准 H200 订单、个股澄清未转化为板块定价权。</td></tr>
+<tr><td><span class="tag t-mid">中</span></td><td>宽基 ETF / 被动配置端</td><td>沪深300ETF +42.9%、科创50ETF 持平放量、机器人ETF +72.6%，承接以被动/配置型为主；<b>边界风险</b>：上证50ETF −36.4%、红利低波50ETF −33.7%，风格再平衡尚未形成合力。</td></tr>
+<tr><td><span class="tag t-high">高</span></td><td>高位红利 / 银行 / 白酒 / 小家电 / 煤炭与消费大票</td><td>中证红利 YTD +1.05%、52周位置 55.1%（相对高位），今日主力净流出集中于小家电 −23.12 亿、白酒 −4.81 亿、煤炭 −4.62 亿、股份制银行 −6.61 亿，九阳股份跌停 ¥52.20 亿 → 有流动性的大票清算正在发生。</td></tr>
+<tr><td><span class="tag t-high">高</span></td><td>无产业同源的纯题材补涨（稳定币 / 打印机 / 电子鼻 / 后量子密码等）与假期孤市波动</td><td>涨幅居前但主力净额多为 0.4~4 亿量级、成分小、无涨停梯队支撑；叠加 12/25 港美股休市、¥4000 亿 MLF 到期，流动性缺席易放大波动。</td></tr>
+</tbody></table>
+</section>
 
-            // Sort
-            if (sortColumn) {
-                filtered.sort((a, b) => {
-                    let valA = a[sortColumn];
-                    let valB = b[sortColumn];
-
-                    if (['latest_price', 'change_amount', 'stop_loss_price'].includes(sortColumn)) {
-                        valA = parseFloat(valA) || 0;
-                        valB = parseFloat(valB) || 0;
-                    } else if (sortColumn === 'change_percent') {
-                        valA = parseFloat(valA.replace('%', '')) || 0;
-                        valB = parseFloat(valB.replace('%', '')) || 0;
-                    }
-
-                    if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
-                    if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
-                    return 0;
-                });
-            }
-
-            visibleCount.textContent = filtered.length;
-
-            // Render cards
-            if (filtered.length === 0) {
-                listContainer.innerHTML = '';
-                emptyState.style.display = 'block';
-            } else {
-                emptyState.style.display = 'none';
-                listContainer.innerHTML = filtered.map(row => {
-                    const directionClass = row.direction;
-                    const triggerText = row.trigger_type === '左侧支撑低吸' ? '左侧' : '右侧';
-                    const triggerClass = row.trigger_type === '左侧支撑低吸' ? 'left-buy' : 'right-buy';
-                    
-                    return `
-                        <div class="stock-card">
-                            <div class="card-header">
-                                <div class="stock-meta">
-                                    <div class="name-and-tag">
-                                        <span class="stock-name">${row.stock_name}</span>
-                                        <span class="trigger-badge ${triggerClass}">${triggerText}</span>
-                                    </div>
-                                    <a href="${row.xueqiu_url}" target="_blank" class="stock-code-badge" title="在雪球中查看详情">
-                                        ${row.stock_code}
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                            <polyline points="15 3 21 3 21 9"></polyline>
-                                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                                        </svg>
-                                    </a>
-                                </div>
-                                <div class="stock-prices">
-                                    <div class="price-info">
-                                        <div class="latest-price ${directionClass}">${row.latest_price}</div>
-                                        <div class="stop-loss">止损 <span>${row.stop_loss_price}</span></div>
-                                    </div>
-                                    <div class="change-pill ${directionClass}">${row.change_percent}</div>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <div class="logic-label">选股逻辑</div>
-                                <div>${row.logic_summary}</div>
-                            </div>
-                            <div class="card-footer">
-                                更新时间：${row.update_time}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-        }
-    </script>
+<section>
+<h2 class="sec">八、数据来源、口径说明与风险提示</h2>
+<p class="note"><b>行情来源</b>：腾讯行情快照（qt.gtimg.cn，2026-12-24 15:37）、westock CLI（changedist / market-overview / sector ranking / quote / kline / hot etf，2026-12-24）、新浪财经全A快照（Market_Center.getHQNodeData，5583 只，2026-12-24 15:35）、同花顺涨停池（data.10jqka.com.cn，date=20261224 与 20261223）、东方财富涨停/跌停/炸板池（push2ex.eastmoney.com，date=20261224）与资金流日线（push2his）。<b>消息面一手来源</b>：工信部 miit.gov.cn（工信部联科〔2026〕285号）、中国政府网 gov.cn、商务部 mofcom.gov.cn、国资委 sasac.gov.cn、住建部 mohurd.gov.cn、宇树科技官方微信公众号（12/23 晚）、中际旭创《投资者关系活动记录表》（12/24 盘前）、美国 BEA / 劳工部（12/23）；<b>媒体转述</b>：新华财经、上海证券报、路透/WSJ 转述（已逐条标注）。<b>缺项</b>：龙虎榜机构/游资席位与期指持仓当日接口未返回数据，未作推断。</p>
+<p class="note"><b>风险提示</b>：本报告仅以辩证矛盾分析法对已发生盘面作结构化复盘与方法论演示，所有观察项均附可证伪条件，<b>不构成任何投资建议或买卖依据</b>。市场有风险，决策需独立判断并自担后果。</p>
+</section>
+<footer>矛盾分析法盘面复盘 · 生成于 2026-12-24 · 涨=红 / 跌=绿 · 本报告不构成投资建议</footer>
+</div>
+<script>
+var CDATA = {"idx":[{"n":"中证红利","v":-0.56},{"n":"上证50","v":-0.2},{"n":"沪深300","v":0.0},{"n":"上证指数","v":0.14},{"n":"深证成指","v":0.39},{"n":"创业板指","v":0.48},{"n":"中证1000","v":1.17},{"n":"科创50","v":1.35},{"n":"北证50","v":1.83}],"ind":[{"n":"综合Ⅱ","v":-1.48},{"n":"小家电","v":-1.48},{"n":"教育","v":-1.56},{"n":"小金属","v":-1.6},{"n":"油服工程","v":-1.65},{"n":"煤炭开采","v":-1.67},{"n":"休闲食品","v":-1.69},{"n":"厨卫电器","v":-1.73},{"n":"酒店餐饮","v":-2.26},{"n":"渔业","v":-3.11},{"n":"消费电子","v":2.02},{"n":"数字媒体","v":2.1},{"n":"软件开发","v":2.12},{"n":"汽车服务","v":2.22},{"n":"通用设备","v":2.67},{"n":"影视院线","v":2.73},{"n":"电机Ⅱ","v":2.97},{"n":"汽车零部件","v":3.39},{"n":"家电零部件Ⅱ","v":3.42},{"n":"自动化设备","v":4.04}],"flow":[{"n":"煤炭开采","v":-4.62},{"n":"白酒Ⅱ","v":-4.81},{"n":"农产品加工","v":-4.95},{"n":"电网设备","v":-5.5},{"n":"股份制银行Ⅱ","v":-6.61},{"n":"小金属","v":-9.51},{"n":"电池","v":-11.12},{"n":"小家电","v":-23.12},{"n":"家电零部件Ⅱ","v":4.39},{"n":"医疗服务","v":10.17},{"n":"半导体","v":13.58},{"n":"消费电子","v":14.42},{"n":"软件开发","v":15.6},{"n":"自动化设备","v":15.94},{"n":"通用设备","v":19.9},{"n":"汽车零部件","v":30.67}],"senti":{"labels":["涨停家数","触及涨停","封板率(%)","跌停家数","触及跌停"],"y":[32,50,64.0,24,32],"t":[62,84,73.81,14,20]},"robot":[{"n":"工业母机","v":3.05,"f":11.27},{"n":"物理AI","v":3.07,"f":0.38},{"n":"人形机器人","v":3.37,"f":92.82},{"n":"PLC概念","v":3.39,"f":2.5},{"n":"智元机器人","v":3.7,"f":9.66},{"n":"减速器","v":4.88,"f":41.15},{"n":"机器人数据采集","v":5.38,"f":1.91},{"n":"华为机器人","v":7.63,"f":1.74},{"n":"机器人执行器概念","v":7.65,"f":19.36},{"n":"空心杯电机","v":9.94,"f":0.38}],"ladder":{"labels":["首板","2板","3板"],"v":[54,7,1]},"etf":[{"n":"金融科技ETF华宝","r":45.2,"c":3.52},{"n":"红利低波50ETF南方","r":-33.7,"c":-0.39},{"n":"半导体ETF国联安","r":-13.0,"c":0.8},{"n":"银行ETF华宝","r":-23.3,"c":-0.33},{"n":"机器人ETF华夏","r":72.6,"c":5.25},{"n":"上证50ETF华夏","r":-36.4,"c":-0.28},{"n":"科创芯片ETF嘉实","r":-6.8,"c":1.44},{"n":"中证1000ETF南方","r":-24.4,"c":1.31},{"n":"黄金ETF华安","r":21.9,"c":1.3},{"n":"创业板ETF易方达","r":-13.0,"c":0.53},{"n":"科创50ETF华夏","r":-0.0,"c":1.44},{"n":"沪深300ETF华泰柏瑞","r":42.9,"c":0.07}],"amt":{"labels":["今日","5日均","10日均","20日均","120日均","250日均"],"v":[11982.7,13605.96,14427.3,15995.73,19595.5,23080.5]}};
+var UP = "#d92b2b", DN = "#0f9d58", AX = "#64748b";
+function c(v){return v>0?UP:(v<0?DN:AX)}
+function mk(id, opt){
+  var el=document.getElementById(id); if(!el||!window.echarts) return;
+  var ch=echarts.init(el); ch.setOption(opt); window.addEventListener('resize',function(){ch.resize()});
+}
+function renderAll(){
+  if(!window.echarts) return;
+  mk('c_idx',{grid:{left:88,right:48,top:12,bottom:20},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    xAxis:{type:'value',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#edf1f7'}}},
+    yAxis:{type:'category',data:CDATA.idx.map(function(x){return x.n}),axisLabel:{color:'#39475a',fontSize:11}},
+    series:[{type:'bar',data:CDATA.idx.map(function(x){return {value:x.v,itemStyle:{color:c(x.v)}}}),
+      label:{show:true,position:'right',formatter:function(p){return (p.value>0?'+':'')+p.value+'%'},fontSize:11,color:'#39475a'}}]});
+  mk('c_ind',{grid:{left:96,right:46,top:12,bottom:20},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    xAxis:{type:'value',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#edf1f7'}}},
+    yAxis:{type:'category',data:CDATA.ind.map(function(x){return x.n}),axisLabel:{color:'#39475a',fontSize:10}},
+    series:[{type:'bar',data:CDATA.ind.map(function(x){return {value:x.v,itemStyle:{color:c(x.v)}}}),
+      label:{show:true,position:'right',formatter:function(p){return (p.value>0?'+':'')+p.value+'%'},fontSize:10,color:'#39475a'}}]});
+  mk('c_flow',{grid:{left:96,right:52,top:12,bottom:20},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    xAxis:{type:'value',axisLabel:{formatter:'{value}亿'},splitLine:{lineStyle:{color:'#edf1f7'}}},
+    yAxis:{type:'category',data:CDATA.flow.map(function(x){return x.n}),axisLabel:{color:'#39475a',fontSize:10}},
+    series:[{type:'bar',data:CDATA.flow.map(function(x){return {value:x.v,itemStyle:{color:c(x.v)}}}),
+      label:{show:true,position:'right',formatter:function(p){return (p.value>0?'+':'')+p.value},fontSize:10,color:'#39475a'}}]});
+  mk('c_senti',{tooltip:{trigger:'axis'},legend:{top:0,textStyle:{fontSize:11}},
+    grid:{left:44,right:16,top:36,bottom:30},
+    xAxis:{type:'category',data:CDATA.senti.labels,axisLabel:{fontSize:10,color:'#39475a',interval:0}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{name:'12-23',type:'bar',data:CDATA.senti.y,itemStyle:{color:'#a9b8cf'}},
+            {name:'12-24',type:'bar',data:CDATA.senti.t,itemStyle:{color:'#2f5cc8'}}]});
+  mk('c_ladder',{tooltip:{trigger:'axis'},grid:{left:44,right:20,top:20,bottom:30},
+    xAxis:{type:'category',data:CDATA.ladder.labels,axisLabel:{color:'#39475a'}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{type:'bar',barWidth:'46%',data:CDATA.ladder.v.map(function(v){return {value:v,itemStyle:{color:UP}}}),
+      label:{show:true,position:'top',fontSize:12,fontWeight:'bold'}}]});
+  mk('c_robot',{tooltip:{trigger:'axis'},legend:{top:0,textStyle:{fontSize:11}},
+    grid:{left:48,right:52,top:36,bottom:66},
+    xAxis:{type:'category',data:CDATA.robot.map(function(x){return x.n}),
+      axisLabel:{fontSize:10,color:'#39475a',interval:0,rotate:32}},
+    yAxis:[{type:'value',name:'涨幅%',splitLine:{lineStyle:{color:'#edf1f7'}}},
+           {type:'value',name:'主力亿'}],
+    series:[{name:'涨跌幅%',type:'bar',data:CDATA.robot.map(function(x){return {value:x.v,itemStyle:{color:c(x.v)}}}),barWidth:'48%'},
+            {name:'主力净额(亿)',type:'line',yAxisIndex:1,data:CDATA.robot.map(function(x){return x.f}),
+             itemStyle:{color:'#2f5cc8'},lineStyle:{width:2},symbolSize:6}]});
+  mk('c_etf',{tooltip:{trigger:'axis'},legend:{top:0,textStyle:{fontSize:11}},
+    grid:{left:48,right:20,top:36,bottom:82},
+    xAxis:{type:'category',data:CDATA.etf.map(function(x){return x.n}),
+      axisLabel:{fontSize:10,color:'#39475a',interval:0,rotate:38}},
+    yAxis:{type:'value',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{name:'成交额环比%',type:'bar',data:CDATA.etf.map(function(x){return {value:x.r,itemStyle:{color:c(x.r)}}}),barWidth:'48%'},
+            {name:'今日涨跌%',type:'line',data:CDATA.etf.map(function(x){return x.c}),
+             itemStyle:{color:'#b4690e'},lineStyle:{width:2},symbolSize:5}]});
+  mk('c_amt',{tooltip:{trigger:'axis'},grid:{left:66,right:30,top:16,bottom:30},
+    xAxis:{type:'category',data:CDATA.amt.labels,axisLabel:{fontSize:11,color:'#39475a'}},
+    yAxis:{type:'value',name:'¥亿',min:10000,splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{type:'bar',barWidth:'48%',data:CDATA.amt.v.map(function(v,i){return {value:v,itemStyle:{color:i===0?DN:'#9db4d8'}}}),
+      label:{show:true,position:'top',fontSize:11,color:'#39475a'}}]});
+}
+function loadEcharts(urls){
+  if(window.echarts){renderAll();return;}
+  if(!urls.length){return;}
+  var s=document.createElement('script'); s.src=urls.shift();
+  s.onload=function(){if(window.echarts)renderAll();else loadEcharts(urls)};
+  s.onerror=function(){loadEcharts(urls)};
+  document.head.appendChild(s);
+}
+loadEcharts(['../assets/echarts.min.js','assets/echarts.min.js','https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js']);
+</script>
 </body>
 </html>
