@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>矛盾分析法盘面复盘 · 2026-12-28</title>
+<style>
+:root{--bg:#f5f7fa;--card:#ffffff;--ink:#1b2430;--sub:#5b6778;--line:#e3e8ef;--up:#d92b2b;--dn:#0f9d58;--accent:#2f5cc8;--amber:#b4690e;--soft:#eef3fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.65;font-size:14px;padding:24px 16px 60px}
+.wrap{max-width:1160px;margin:0 auto}
+header{background:linear-gradient(135deg,#fff 0%,#eef3fb 100%);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{font-size:26px;line-height:1.35;margin:6px 0 8px;font-weight:800}
+.meta{color:var(--sub);font-size:12.5px}
+.lead{background:#fff;border:1px solid #cbd9f5;border-left:5px solid var(--accent);border-radius:10px;padding:18px 22px;margin:16px 0}
+.lead h2{font-size:16px;color:var(--accent);margin-bottom:8px}
+.lead p{font-size:15px;font-weight:700;line-height:1.75}
+.lead ul{margin:10px 0 0 18px;color:var(--sub);font-size:13.5px}
+.lead li{margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--sub);margin-bottom:6px}
+.kpi .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--sub);margin-top:3px}
+.up{color:var(--up)!important}.dn{color:var(--dn)!important}.fl{color:var(--sub)!important}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:16px}
+h2.sec{font-size:18px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+h3{font-size:15px;font-weight:700;margin:18px 0 8px;color:#243247}
+p{margin:8px 0;color:#2c3746}
+ul,ol{margin:8px 0 8px 20px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px}
+th{background:#f0f4fa;color:#3a4a60;font-weight:700;text-align:left;padding:8px 10px;border-bottom:2px solid #dbe3ef;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #edf1f7}
+tr:hover td{background:#fafcff}
+td.nm{font-weight:600}
+.code{color:#8b97a8;font-size:11px;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.chart{width:100%;height:340px}
+.chart.sm{height:280px}
+.cap{font-size:12px;color:var(--sub);margin:2px 0 10px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;margin-right:6px}
+.t-root{background:#fdeaea;color:#b42318}.t-branch{background:#eef3fb;color:#2f5cc8}.t-div{background:#fff4e5;color:#b4690e}
+.t-low{background:#e7f7ee;color:#0b7a43}.t-mid{background:#fff4e5;color:#b4690e}.t-high{background:#fdeaea;color:#b42318}
+.box{background:#f8fafd;border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:10px 0}
+.box h4{font-size:14px;margin-bottom:6px;color:#243247}
+.big{font-size:16px;font-weight:700;line-height:1.6}
+.note{font-size:12px;color:var(--sub)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.node{background:#eef3fb;border:1px solid #cbd9f5;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
+.arrow{color:var(--accent);font-weight:800}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Contradiction Analysis · A-Share Daily Review</div>
+  <h1>矛盾分析法盘面复盘 · 2026-12-28</h1>
+  <div class="meta">方法来源：《要精心再精心地分析和解决矛盾》（《哲学研究》1978 年第 1、2 期合刊，印刷页 190–202） · 数据时点：2026-12-28 15:35（收盘后） · 涨=红 / 跌=绿 · ¥ 人民币</div>
+</header>
+
+<div class="lead">
+  <h2>结论先行：主要矛盾判定</h2>
+  <p>今日主要矛盾<strong>不是「指数反弹还是破位」，而是「成交萎缩至近 250 日新低下的存量再定价」</strong>：统计局 1—11 月电子行业利润同比 +1.0 倍、光纤制造 +6.6 倍的一手业绩证据，推动资金集中流向<strong>光纤/通信设备/元件/电子布</strong>（通信设备主力 +20.49 亿、光纤概念 +25.21 亿），而<strong>半导体/消费电子/软件开发</strong>等拥挤筹码继续失血（前四净流出行业占全市场 51.29%）。两市缩量 -918.86 亿（-7.49%）至 ¥11346.11 亿，决定了这种再定价只能以<strong>跷跷板</strong>形式完成：指数被压平、广度仍负，情绪指标修复但买盘未增。</p>
+  <ul><li><strong>指数几乎走平但内部分化 2.52pct</strong>：红利指数 +0.69%、创业板指 +0.23% 收红，科创50 -1.83% 独弱；上证指数 -0.11% 掩盖了 <strong>3354 跌 / 2030 涨</strong>的负广度。</li><li><strong>破坏力大幅收敛，但不是增量入场</strong>：封板率 73.33%（+11.79pct）、破坏力量纲由 2.46× 降至 0.82×、行业主力净流出由 ¥487.90 亿收敛至 ¥137.36 亿；但成交额创近 250 日最低，较 5 日均低 10.01%。</li><li><strong>硬件链由「无差别出清」转为「业绩分支定价」</strong>：通信设备 +1.61%（主力 +20.49 亿）、元件 +1.22%（+7.27 亿）、电池 +0.73%（+14.97 亿）；半导体 -1.31%（-32.25 亿）、消费电子 -2.18%（-9.49 亿）。</li><li><strong>外部冲击降级但未出清</strong>：特朗普称不签署《2026 年出口管制现代化法案》但允许其自动生效，韩股 SK 海力士跌超 4%、恒生科技盘中跌约 3%（媒体转述）；商务部/外交部表态「坚决反对、坚决反制」——法案悬而未决使半导体估值端仍受压制。</li></ul>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">上证指数</div><div class="v dn">-0.11%</div><div class="s">3553.67 点 · ¥5205亿</div></div>
+  <div class="kpi"><div class="k">创业板指 / 科创50</div><div class="v up">+0.23% / -1.83%</div><div class="s">红利指数 +0.69% · 北证50 +0.09%</div></div>
+  <div class="kpi"><div class="k">两市成交额</div><div class="v">¥11346亿</div><div class="s">环比 -918.86亿（-7.49%）· 近250日新低</div></div>
+  <div class="kpi"><div class="k">上涨 / 下跌家数</div><div class="v">2030 / 3354</div><div class="s">上涨占比 36.35% · 涨跌比 1.65</div></div>
+  <div class="kpi"><div class="k">涨停 / 跌停（东财池）</div><div class="v">44 / 46</div><div class="s">触及涨停 60 · 封板率 73.33%</div></div>
+  <div class="kpi"><div class="k">破坏力量纲</div><div class="v dn">0.82×</div><div class="s">前日 2.46× · 跌停 ¥214.2亿 ÷ 涨停 ¥261.6亿</div></div>
+</div>
+
+<section>
+<h2 class="sec">一、把材料搞全弄准（客观事实清单）</h2>
+<h3>1.1 指数：红利与创业板收红，科创50 独弱</h3>
+<p>13 个核心宽基/风格指数中 4 个收红：红利指数（+0.69%）、中证红利（+0.32%）、创业板指（+0.23%）、北证50（+0.09%）；上证50（-0.10%）、沪深300（-0.07%）、上证指数（-0.11%）基本走平。科创50 -1.83%、科创综指 -1.17% 延续弱势；最强与最弱指数分化 <strong>2.52pct</strong>。</p>
+<div id="c_idx" class="chart sm"></div>
+<div class="cap">图 1 · 主要指数当日涨跌幅（%，红涨绿跌；来源：腾讯行情快照 2026-12-28 15:35（收盘后））</div>
+<table><thead><tr><th>指数</th><th>收盘</th><th>涨跌幅</th><th>成交额(¥亿)</th><th>12-25 涨跌幅</th><th>变化(pct)</th></tr></thead><tbody><tr><td class="nm">中证红利</td><td>5600.04</td><td class="up">+0.32%</td><td>436.97</td><td class="up">+0.36%</td><td>-0.04</td></tr><tr><td class="nm">红利指数</td><td>3380.09</td><td class="up">+0.69%</td><td>263.36</td><td class="up">+0.24%</td><td>+0.45</td></tr><tr><td class="nm">上证50</td><td>2748.94</td><td class="dn">-0.10%</td><td>881.63</td><td class="dn">-0.27%</td><td>+0.17</td></tr><tr><td class="nm">沪深300</td><td>3899.96</td><td class="dn">-0.07%</td><td>3083.38</td><td class="dn">-0.68%</td><td>+0.61</td></tr><tr><td class="nm">上证指数</td><td>3553.67</td><td class="dn">-0.11%</td><td>5205.28</td><td class="dn">-0.72%</td><td>+0.61</td></tr><tr><td class="nm">深证成指</td><td>10274.88</td><td class="dn">-0.34%</td><td>6140.83</td><td class="dn">-1.60%</td><td>+1.26</td></tr><tr><td class="nm">中证500</td><td>6311.96</td><td class="dn">-0.09%</td><td>2030.00</td><td class="dn">-1.46%</td><td>+1.37</td></tr><tr><td class="nm">中证1000</td><td>5897.71</td><td class="dn">-0.55%</td><td>2382.65</td><td class="dn">-2.21%</td><td>+1.66</td></tr><tr><td class="nm">创业板指</td><td>2194.40</td><td class="up">+0.23%</td><td>2758.16</td><td class="dn">-2.18%</td><td>+2.41</td></tr><tr><td class="nm">科创50</td><td>1212.07</td><td class="dn">-1.83%</td><td>611.25</td><td class="dn">-2.25%</td><td>+0.42</td></tr><tr><td class="nm">科创综指</td><td>1402.01</td><td class="dn">-1.17%</td><td>1659.51</td><td class="dn">-2.81%</td><td>+1.64</td></tr><tr><td class="nm">国证2000</td><td>7832.27</td><td class="dn">-0.57%</td><td>3304.54</td><td class="dn">-2.66%</td><td>+2.09</td></tr><tr><td class="nm">北证50</td><td>769.24</td><td class="up">+0.09%</td><td>66.25</td><td class="dn">-3.47%</td><td>+3.56</td></tr></tbody></table>
+<p class="note">跨日对照：与上一交易日（12-25）相比，改善幅度前五依次为：北证50 +3.56pct、创业板指 +2.41pct、国证2000 +2.09pct、中证1000 +1.66pct、科创综指 +1.64pct；仅中证红利回落 -0.04pct。（来源：12-25 报告 CDATA 与今日腾讯快照同口径现算对照）</p>
+
+<h3>1.2 广度与量能：破坏力收敛但成交再创近 250 日新低</h3>
+<div class="grid2">
+  <div>
+    <table><thead><tr><th>广度口径</th><th>数值</th><th>说明</th></tr></thead><tbody><tr><td class="nm">涨 / 跌 / 平</td><td>2030 / 3354 / 200</td><td>新浪全A快照 5584 只，上涨占比 36.35%</td></tr><tr><td class="nm">westock 涨跌分布</td><td>2030 / 3355 / 200</td><td>沪深A股，涨停 54 / 跌停 61</td></tr><tr><td class="nm">涨幅≥9.8% / 跌幅≤-9.8%</td><td class="up">63</td><td class="dn">56</td><td>含 20cm 与 ST 等，非涨停池口径</td></tr><tr><td class="nm">涨幅≥5% / 跌幅≤-5%</td><td class="up">151</td><td class="dn">196</td><td>跌幅超 5% 个股 196 只</td></tr><tr><td class="nm">沪深两市成交额</td><td>¥11346.11亿</td><td>沪 ¥5205.28亿 + 深 ¥6140.83亿</td></tr><tr><td class="nm">沪深京全A成交额</td><td>¥11407.20亿</td><td>新浪全A加总，含北交所 ¥66.25亿</td></tr><tr><td class="nm">百亿成交个股</td><td>1 只</td><td>中际旭创 ¥113.20亿（+2.01%）</td></tr></tbody></table>
+  </div>
+  <div>
+    <div id="c_amt" class="chart sm"></div>
+    <div class="cap">图 2 · 近 10 个交易日沪深两市成交额（¥亿；来源：westock 日线）</div>
+  </div>
+</div>
+<p>沪深两市成交 ¥11346.11亿，较 12-25 的 ¥12264.97亿减少 ¥918.86亿（-7.49%），为近 250 个交易日最低，低于年内峰值 ¥39413.89亿（2026-01-14）的 28.8%；相对 5/10/20/120/250 日均（¥12609/13116/14955/19034/22999亿）分别低 10.01% 与 24.13%（20日）。<strong>缩量 + 破坏力收敛 = 卖压衰竭，但买盘同样衰竭</strong>；单日地量不是企稳信号。口径差异：澎湃/财联社等媒体报「全市场 11411 亿、两市 11346 亿、缩量 919 亿」，本报告统一采用沪深两市 ¥11,346.11 亿做环比计算；新浪全A加总（含北交所）为 ¥11,407.20 亿。</p>
+
+<h3>1.3 情绪与筹码：接力修复，但高度与量能不支持扩散</h3>
+<div class="grid2">
+  <div>
+    <table><thead><tr><th>情绪指标</th><th>12-25</th><th>12-28</th><th>变化</th></tr></thead><tbody><tr><td class="nm">涨停家数（东财/同花顺）</td><td>24</td><td>44</td><td class="up">+20</td></tr><tr><td class="nm">触及涨停（涨停+炸板）</td><td>39</td><td>60</td><td class="up">+21</td></tr><tr><td class="nm">封板率</td><td>61.54%</td><td>73.33%</td><td class="up">+11.79pct</td></tr><tr><td class="nm">跌停家数（东财池）</td><td>66</td><td>46</td><td class="up">-20</td></tr><tr><td class="nm">破坏力量纲（跌停成交÷涨停成交）</td><td>2.46×</td><td>0.82×</td><td class="up">-1.64×</td></tr><tr><td class="nm">涨停池合计成交</td><td>—</td><td>¥261.58亿</td><td>单只中位 ¥2.42亿</td></tr><tr><td class="nm">跌停池合计成交</td><td>—</td><td>¥214.22亿</td><td>前 3 只占 36.7%</td></tr><tr><td class="nm">连板梯队（东财 lbc）</td><td>首板17 / 2板4 / 3板2 / 4板1</td><td>首板38 / 2板5 / 3板1</td><td>最高 3 板 · 首板占比 86.4%</td></tr></tbody></table>
+    <p class="note">口径并列：东财涨停池 44 只（与同花顺涨停池 total=44 一致）、westock 涨跌分布涨停 54 只、新浪涨幅≥9.8% 共 63 只；跌停东财池 46 只、westock 61 只、新浪跌幅≤-9.8% 共 56 只。炸板池东财 tc=16 但明细为空（已知接口自相矛盾态），封板率按 44/(44+16) 计算。同花顺高度口径为「9天5板」天融信，与东财 lbc=3 属两套统计（连续板 vs 断续累计）；跌停池前三：东方海洋 ¥34.89亿、九阳股份 ¥22.27亿、二六三 ¥21.53亿。</p>
+  </div>
+  <div>
+    <div id="c_senti" class="chart sm"></div>
+    <div class="cap">图 3 · 情绪结构两日对照（12-25 vs 12-28；口径见下方说明）</div>
+  </div>
+</div>
+
+<h3>1.4 行业：124 个行业仅 47 个收红，主力净流出 137.36 亿</h3>
+<p>124 个申万二级行业中 <strong>47 个收红、32 个主力净流入</strong>，行业主力合计净流出 <strong>¥137.36亿</strong>（较 12-25 的 ¥487.90亿收敛 350.54亿），行业最大分化 6.03pct。涨幅前五：玻璃玻纤（+2.89%）、种植业（+1.91%）、航运港口（+1.79%）、航空装备Ⅱ（+1.78%）、通信设备（+1.61%）；跌幅前五：贵金属（-3.14%）、酒店餐饮（-2.97%）、渔业（-2.95%）、教育（-2.72%）、饰品（-2.65%）。主力净流入前三（通信设备 +20.49、电池 +14.97、元件 +7.27 亿）合计 ¥42.73亿，占全市场净流入总额 ¥70.89亿的 <strong>60.28%</strong>；净流出前四（半导体 -32.25、软件开发 -14.74、工业金属 -12.00、汽车零部件 -11.46 亿）合计 ¥-70.45亿，占全市场净流出的 <strong>51.29%</strong>。</p>
+<div id="c_ind" class="chart"></div>
+<div class="cap">图 4 · 行业涨跌幅（柱，左轴 %）与主力净额（线，右轴 ¥亿）；取涨跌幅两端各 8 个申万二级行业</div>
+<table><thead><tr><th>行业</th><th>涨跌幅</th><th>主力净额(¥亿)</th><th>成交额(¥亿)</th><th>领涨/领跌股</th></tr></thead><tbody><tr><td class="nm">玻璃玻纤</td><td class="up">+2.89%</td><td class="up">+5.49</td><td>64.39</td><td>山东玻纤(10.05)</td></tr><tr><td class="nm">种植业</td><td class="up">+1.91%</td><td class="up">+1.51</td><td>25.05</td><td>万向德农(9.98)</td></tr><tr><td class="nm">航运港口</td><td class="up">+1.79%</td><td class="dn">-0.93</td><td>91.13</td><td>北部湾港(5.23)</td></tr><tr><td class="nm">航空装备Ⅱ</td><td class="up">+1.78%</td><td class="up">+1.02</td><td>101.14</td><td>立航科技(10.00)</td></tr><tr><td class="nm">通信设备</td><td class="up">+1.61%</td><td class="up">+20.49</td><td>693.40</td><td>长进光子(20.00)</td></tr><tr><td class="nm">轨交设备Ⅱ</td><td class="up">+1.60%</td><td class="up">+0.27</td><td>26.94</td><td>通业科技(11.56)</td></tr><tr><td class="nm">普钢</td><td class="up">+1.57%</td><td class="dn">-0.07</td><td>32.19</td><td>华菱钢铁(4.89)</td></tr><tr><td class="nm">航海装备Ⅱ</td><td class="up">+1.57%</td><td class="up">+1.56</td><td>33.94</td><td>中国船舶(2.19)</td></tr><tr><td class="nm">贵金属</td><td class="dn">-3.14%</td><td class="dn">-3.13</td><td>66.49</td><td>恒邦股份(-1.58)</td></tr><tr><td class="nm">酒店餐饮</td><td class="dn">-2.97%</td><td class="up">+0.01</td><td>19.08</td><td>君亭酒店(0.13)</td></tr><tr><td class="nm">渔业</td><td class="dn">-2.95%</td><td class="dn">-0.57</td><td>6.98</td><td>獐子岛(0.32)</td></tr><tr><td class="nm">教育</td><td class="dn">-2.72%</td><td class="dn">-0.94</td><td>13.63</td><td>ST东时(6.98)</td></tr><tr><td class="nm">饰品</td><td class="dn">-2.65%</td><td class="dn">-0.46</td><td>17.98</td><td>曼卡龙(-0.33)</td></tr><tr><td class="nm">小家电</td><td class="dn">-2.33%</td><td class="up">+1.59</td><td>46.04</td><td>比依股份(3.10)</td></tr><tr><td class="nm">消费电子</td><td class="dn">-2.18%</td><td class="dn">-9.49</td><td>288.24</td><td>国光电器(10.03)</td></tr><tr><td class="nm">照明设备Ⅱ</td><td class="dn">-2.14%</td><td class="up">+0.09</td><td>24.95</td><td>民爆光电(5.59)</td></tr></tbody></table>
+<h3>1.5 硬件链内部三日资金再定价</h3>
+<p>把 12-25 的「芯片管制冲击→硬件链一日反手」与今日并排看，资金并未离开硬件链，而是<strong>在链内按业绩兑现能力重新分层</strong>：半导体两日连续净流出（-77.03 → -32.25 亿）但流出收敛 -44.78 亿；消费电子（-30.28 → -9.49 亿）、汽车零部件（-25.04 → -11.46 亿）同步收敛；而通用设备（-20.28 → +0.96）、自动化设备（-22.15 → +0.97）已回正。反向的「促低就高」证据集中在<strong>电池连续两日净流入（+5.53 → +14.97 亿）</strong>与今日通信设备 +20.49 亿、元件 +7.27 亿、玻璃玻纤 +5.49 亿。软件开发则从 12-25 的净流入反手为净流出，说明事件驱动的网安/信创并未形成全行业增量。</p>
+<div id="c_rev" class="chart sm"></div>
+<div class="cap">图 5 · 12-24 → 12-25 → 12-28 核心方向主力净额（¥亿）</div>
+<table><thead><tr><th>方向</th><th>12-24 主力(¥亿)</th><th>12-25 主力(¥亿)</th><th>12-28 主力(¥亿)</th><th>12-28 涨跌幅</th></tr></thead><tbody><tr><td class="nm">半导体</td><td>+13.58</td><td>-77.03</td><td class="dn">-32.25</td><td class="dn">-1.31%</td></tr><tr><td class="nm">汽车零部件</td><td>+30.67</td><td>-25.04</td><td class="dn">-11.46</td><td class="dn">-1.68%</td></tr><tr><td class="nm">消费电子</td><td>+14.42</td><td>-30.28</td><td class="dn">-9.49</td><td class="dn">-2.18%</td></tr><tr><td class="nm">通用设备</td><td>+19.90</td><td>-20.28</td><td class="up">+0.96</td><td class="up">+0.19%</td></tr><tr><td class="nm">自动化设备</td><td>+15.94</td><td>-22.15</td><td class="up">+0.97</td><td class="dn">-0.59%</td></tr><tr><td class="nm">软件开发</td><td>+15.60</td><td>+9.14</td><td class="dn">-14.74</td><td class="dn">-1.19%</td></tr><tr><td class="nm">电池</td><td>-11.12</td><td>+5.53</td><td class="up">+14.97</td><td class="up">+0.73%</td></tr><tr><td class="nm">小金属</td><td>-9.51</td><td>+9.43</td><td class="dn">-0.28</td><td class="dn">-0.07%</td></tr><tr><td class="nm">通信设备</td><td>—</td><td>—</td><td class="up">+20.49</td><td class="up">+1.61%</td></tr><tr><td class="nm">元件</td><td>—</td><td>—</td><td class="up">+7.27</td><td class="up">+1.22%</td></tr><tr><td class="nm">玻璃玻纤</td><td>—</td><td>—</td><td class="up">+5.49</td><td class="up">+2.89%</td></tr></tbody></table>
+
+<h3>1.6 概念与 ETF：光纤/电子布吸金，宽基与科创 ETF 明显分化</h3>
+<div class="grid2">
+  <div><table><thead><tr><th>概念板块</th><th>涨跌幅</th><th>主力净额(¥亿)</th><th>领涨股</th></tr></thead><tbody><tr><td class="nm">昨日首板</td><td class="up">+4.00%</td><td class="up">+1.23</td><td>安妮股份(10.06)</td></tr><tr><td class="nm">电子布</td><td class="up">+2.45%</td><td class="up">+4.46</td><td>宏和科技(10.00)</td></tr><tr><td class="nm">覆铜板</td><td class="up">+2.42%</td><td class="up">+1.12</td><td>南亚新材(3.46)</td></tr><tr><td class="nm">光纤概念</td><td class="up">+2.21%</td><td class="up">+25.21</td><td>长进光子(20.00)</td></tr><tr><td class="nm">HEPS概念</td><td class="up">+1.99%</td><td class="dn">-0.05</td><td>国光电气(3.28)</td></tr><tr><td class="nm">钍基熔盐堆</td><td class="up">+1.88%</td><td class="up">+0.76</td><td>海陆重工(10.00)</td></tr><tr><td class="nm">昨日涨停</td><td class="up">+1.78%</td><td class="dn">-6.73</td><td>安妮股份(10.06)</td></tr><tr><td class="nm">昨日触板</td><td class="dn">-4.00%</td><td class="dn">-0.32</td><td>秦川机床(10.01)</td></tr><tr><td class="nm">马彩概念</td><td class="dn">-3.63%</td><td class="dn">-1.67</td><td>中牧股份(0.18)</td></tr><tr><td class="nm">希音合作商</td><td class="dn">-3.51%</td><td class="dn">-1.12</td><td>伟星股份(-1.51)</td></tr><tr><td class="nm">科创企业同股不同权</td><td class="dn">-3.09%</td><td class="up">+0.07</td><td>汇宇制药-W(-2.77)</td></tr><tr><td class="nm">无人银行</td><td class="dn">-3.07%</td><td class="dn">-2.30</td><td>ST科蓝(4.61)</td></tr></tbody></table></div>
+  <div>
+    <div id="c_etf" class="chart sm"></div>
+    <div class="cap">图 6 · 热门 ETF 成交额环比（%）与当日涨跌幅（%）</div>
+  </div>
+</div>
+<table><thead><tr><th>热门 ETF</th><th>成交额(¥亿)</th><th>环比</th><th>当日涨跌</th></tr></thead><tbody><tr><td class="nm">创业板ETF易方达</td><td>121.95</td><td class="up">+33.4%</td><td class="up">+0.36%</td></tr><tr><td class="nm">科创半导体ETF华夏</td><td>73.64</td><td class="dn">-23.1%</td><td class="dn">-0.71%</td></tr><tr><td class="nm">科创50ETF华夏</td><td>61.65</td><td class="dn">-24.4%</td><td class="dn">-2.06%</td></tr><tr><td class="nm">沪深300ETF华泰柏瑞</td><td>28.50</td><td class="dn">-23.9%</td><td class="dn">-0.18%</td></tr><tr><td class="nm">黄金ETF华安</td><td>25.71</td><td class="up">+88.9%</td><td class="dn">-0.47%</td></tr><tr><td class="nm">沪深300ETF易方达</td><td>22.83</td><td class="up">+108.7%</td><td class="dn">-0.21%</td></tr><tr><td class="nm">科创芯片ETF嘉实</td><td>21.44</td><td class="dn">-0.3%</td><td class="dn">-1.83%</td></tr><tr><td class="nm">通信ETF国泰</td><td>14.88</td><td class="up">+5.2%</td><td class="up">+1.66%</td></tr><tr><td class="nm">上证50ETF华夏</td><td>13.20</td><td class="dn">-8.8%</td><td class="dn">-0.32%</td></tr><tr><td class="nm">中证500ETF南方</td><td>12.84</td><td class="dn">-35.4%</td><td class="dn">-0.16%</td></tr><tr><td class="nm">银行ETF华宝</td><td>8.04</td><td class="up">+4.4%</td><td class="up">+0.22%</td></tr></tbody></table>
+<p>ETF 两端分化清晰：创业板ETF易方达成交 ¥121.95亿（环比 +33.4%，收 +0.36%）为本榜成交最大且放量明显；而科创50ETF华夏 ¥61.65亿（-24.4%，-2.06%）、科创半导体ETF华夏 ¥73.64亿（-23.1%，-0.71%）同步缩量下行，沪深300ETF华泰柏瑞 ¥28.50亿（-23.9%）与沪深300ETF易方达 ¥22.83亿（+108.7%）方向相反，说明宽基承接以结构性调仓为主，并非一致加仓。避险端出现背离：黄金ETF华安放量 +88.9% 至 ¥25.71亿，却收 -0.47%，同期贵金属行业 -3.14%（主力 -3.13 亿）。</p>
+
+<h3>1.7 位置与估值</h3>
+<table><thead><tr><th>指数</th><th>收盘</th><th>年初至今</th><th>近一月</th><th>距年内高点</th></tr></thead><tbody><tr><td class="nm">中证红利</td><td>5600.04</td><td class="up">+1.47%</td><td class="up">+3.00%</td><td class="dn">-7.02%</td></tr><tr><td class="nm">上证50</td><td>2748.94</td><td class="dn">-9.93%</td><td class="dn">-0.35%</td><td class="dn">-13.49%</td></tr><tr><td class="nm">沪深300</td><td>3899.96</td><td class="dn">-16.34%</td><td class="dn">-0.76%</td><td class="dn">-22.99%</td></tr><tr><td class="nm">上证指数</td><td>3553.67</td><td class="dn">-10.87%</td><td class="up">+0.88%</td><td class="dn">-16.56%</td></tr><tr><td class="nm">中证500</td><td>6311.96</td><td class="dn">-16.11%</td><td class="up">+4.69%</td><td class="dn">-31.00%</td></tr><tr><td class="nm">中证1000</td><td>5897.71</td><td class="dn">-22.80%</td><td class="up">+3.04%</td><td class="dn">-34.41%</td></tr><tr><td class="nm">创业板指</td><td>2194.40</td><td class="dn">-32.06%</td><td class="dn">-1.74%</td><td class="dn">-49.90%</td></tr><tr><td class="nm">科创50</td><td>1212.07</td><td class="dn">-10.94%</td><td class="dn">-0.54%</td><td class="dn">-46.26%</td></tr><tr><td class="nm">科创综指</td><td>1402.01</td><td class="dn">-15.13%</td><td class="up">+2.40%</td><td class="dn">-45.34%</td></tr><tr><td class="nm">北证50</td><td>769.24</td><td class="dn">-46.74%</td><td class="dn">-1.72%</td><td class="dn">-52.34%</td></tr></tbody></table>
+<p>位置差异决定承接质量：中证红利年初至今 +1.47%、距年内高点仅 -7.02%；而科创50 年初至今 -10.94%、距年内高点 -46.26%，北证50 年初至今 -46.74%。低位置提供估值弹性，但筹码结构与增量资金未修复前，位置本身不构成反转依据。（口径：westock 日线 260 个交易日，近一月以 2026-11-25 开盘价为基期）</p>
+
+<h3>1.8 消息面（事实层 / 事件催化 / 归因说明，分层标注一手与转述）</h3>
+<table><thead><tr><th>层级与来源</th><th>事实内容</th><th>归因说明</th><th>对主要矛盾权重</th></tr></thead><tbody><tr><td class="nm">一手 · 国家统计局 12-27</td><td>1—11 月规上工业企业利润 +14.8%，11 月单月 +4.9%；电子行业利润同比 +1.0 倍，拉动全部规上利润 10.0 个百分点；光纤制造 / 光缆制造利润分别 +6.6 倍 / +1.7 倍；电子专用材料 +1.9 倍、电子电路 +97.2%。</td><td>业绩兑现（可验证）</td><td>低</td></tr><tr><td class="nm">一手 · 商务部 / 外交部（12-24 起）</td><td>就美拟签署《2026 年出口管制现代化法案》表态「坚决反对、坚决反制」，敦促美方不得推动落地生效。</td><td>外部约束 / 反制预期</td><td>高</td></tr><tr><td class="nm">媒体转述 · 特朗普社媒（当地 12-27）</td><td>称不会签署该法案、但允许其在未经签署情况下成为法律；韩国股市 SK 海力士跌超 4%，恒生科技盘中跌约 3%。</td><td>冲击由「签署」转为「悬而未决」</td><td>高</td></tr><tr><td class="nm">一手公告 · 杭州银行 12-27 / 泉州银行 12-25；金蝶紧急通知（媒体引述）</td><td>提示企业财务系统与银企直联前置机高危漏洞风险，建议增加网银二次审核、关闭直联支付结算；已有企业出现百万级资金损失（券商中国/财联社报道）。</td><td>网络安全事件催化（非银行核心系统）</td><td>中</td></tr><tr><td class="nm">媒体转述 · 全国工信工作会议（12-25 至 26）</td><td>2027 年综合整治无序非理性竞争，做好光伏、锂电池等产能调控；央行四季度例会提「继续实施适度宽松货币政策、完善资本市场稳市机制」。</td><td>供给侧治理 + 流动性托底</td><td>中</td></tr><tr><td class="nm">媒体转述 · 新华社 12-28</td><td>特朗普称已摧毁哈瓦那港军事设施和海军造船厂；霍尔木兹海峡接连有船只遇袭。</td><td>地缘扰动，对 A 股为间接风险偏好项</td><td>中</td></tr></tbody></table>
+<p>消息面三段式核对：<strong>事实层</strong>为国家统计局利润数据、银行风险提示公告、商务部/外交部表态；<strong>事件催化层</strong>为特朗普「不签但不否决」的法案路径、AI 黑客攻击银企直连、锂电产能调控；<strong>归因说明层</strong>为媒体将光纤/PCB/电子布上涨归因于算力驱动的光纤光缆业绩兑现、将网络安全异动归因于银企直连风险——市场选择了「业绩可验证的硬件分支 + 事件驱动网安」，而非「全面科技反攻」，与行业主力资金流向一致。尚待落地窗口：美联储 12 月会议纪要、美国财政部国债拍卖、法案生效后的中方反制措施（本周仅四个交易日，周五元旦休市）。</p>
+</section>
+
+<section>
+<h2 class="sec">二、拆清捋顺、摆正关系：根 / 枝 / 关键背离</h2>
+<div class="chain"><span class="node">一手：统计局电子/光纤利润高增</span><span class="arrow">→</span><span class="node">根：地量下硬件链内部按业绩再定价</span><span class="arrow">→</span><span class="node">枝：光纤/通信设备吸金 vs 半导体/消费电子失血</span><span class="arrow">→</span><span class="node">约束：¥11346亿地量 → 跷跷板，广度仍负</span></div>
+<div class="box"><h4><span class="tag t-root">根（主要矛盾）</span>决定全局的部位</h4><p>决定全局的不是单一涨跌方向，而是<strong>「增量枯竭」与「链内业绩分化」的组合</strong>：两市成交 ¥11346.11亿（近 250 日新低）把总量锁死，使 124 个行业主力净流出 ¥137.36亿的同时，仍能给通信设备 +20.49亿、电池 +14.97亿、元件 +7.27亿（前三占净流入总额 60.28%）。换言之，今日不是「资金回来」，而是「钱在存量里换仓」——换仓的判据是统计局一手利润数据给出的业绩兑现，换仓的代价是半导体/消费电子/贵金属继续被抽血。</p></div>
+<div class="box"><h4><span class="tag t-branch">枝（次要矛盾与派生现象）</span></h4><ul><li><strong>破坏力收敛</strong>：跌停 46 家（较 12-25 少 20 家），破坏力量纲 0.82×（前日 2.46×），跌停池前三合计 ¥78.69亿占比 36.7%——杀跌集中在东方海洋、九阳股份、二六三等少数个股。</li><li><strong>接力高度恢复但结构偏浅</strong>：涨停 44 家、触及涨停 60 家、封板率 73.33%，但首板 38 家占比 86.4%，2 板 5 家、3 板 1 家，连板梯队仍断层。</li><li><strong>事件驱动网安集中爆发</strong>：天融信 9 天 5 板（同花顺口径）、启明星辰/电科网安上龙虎榜，但软件开发行业主力净流出 -14.74 亿，未扩散为全行业增量。</li><li><strong>地产与贵金属双杀</strong>：跌停池中房地产开 6 家居首，贵金属 -3.14% 领跌行业，避险权益端失血。</li></ul></div>
+<div class="box"><h4><span class="tag t-div">关键背离（决定结论边界）</span></h4><ul><li><strong>情绪修复 vs 量能新低</strong>：封板率 +11.79pct、破坏力 2.46×→0.82×、行业净流出 ¥487.90→¥137.36亿，但成交额创近 250 日新低——卖压减弱不等于买盘增强。</li><li><strong>同属 AI 硬件链却反向定价</strong>：通信设备 +1.61%（+20.49 亿）、光纤概念 +2.21%（+25.21 亿） vs 半导体 -1.31%（-32.25 亿）、消费电子 -2.18%（-9.49 亿）。</li><li><strong>创业板红盘 vs 科创失血</strong>：创业板指 +0.23%、创业板ETF易方达放量 +33.4%，同期科创50 -1.83%、科创50ETF华夏缩量 -24.4%。</li><li><strong>避险端内部背离</strong>：黄金ETF华安放量 +88.9% 却收 -0.47%，权益贵金属 -3.14% 领跌。</li></ul></div>
+<div class="box"><h4>量化验证式（代入数值与结果）</h4><ul><li>涨跌比 = 3354 ÷ 2030 = <strong>1.65</strong>；上涨占比 = 2030 ÷ 5584 = <strong>36.35%</strong></li><li>缩量幅度 = (12264.97 − 11346.11) ÷ 12264.97 = <strong>7.49%</strong>；较 5 日均偏离 = <strong>-10.01%</strong></li><li>指数分化 = +0.69%（红利指数） − (-1.83%)（科创50） = <strong>2.52pct</strong></li><li>主力流出集中度 = (-70.45 亿) ÷ (−137.36 亿) = <strong>51.29%</strong>；前三流入集中度 = 42.73 ÷ 70.89 = <strong>60.28%</strong></li><li>破坏力量纲 = 214.22 ÷ 261.58 = <strong>0.82×</strong>（12-25 为 2.46×）；封板率 = 44 ÷ (44+16) = <strong>73.33%</strong></li></ul></div>
+</section>
+
+<section>
+<h2 class="sec">三、抓主要矛盾（四问）</h2>
+<h3>3.1 抓得准：客观数据与传导链，而非叙事</h3><p>判据不是「指数收平」或「政策底叙事」，而是<strong>资金集中度与业绩可验证性的交叉</strong>：前三净流入行业占全市场净流入 60.28%，前四净流出行业占净流出 51.29%，且流入端恰好对应统计局 12-27 公布利润高增的光纤光缆/电子电路/电池链，流出端对应受出口管制法案悬而未决压制的半导体与消费电子。总量锁死在 ¥11346.11亿的近 250 日地量，使这一分化直接决定广度（36.35% 上涨）与指数分化（2.52pct）。</p>
+<h3>3.2 抓得狠：收敛到 5 个核心验证指标，不被枝节带偏</h3><p>收敛到 5 个核心验证指标：① 两市成交额（基准 ¥11346.11亿，5 日均 ¥12608.82亿）；② 通信设备+光纤概念+电池主力净额（基准 +20.49/+25.21/+14.97 亿）；③ 半导体+消费电子主力净额（基准 -32.25/-9.49 亿）；④ 上涨家数占比与破坏力量纲（基准 36.35% / 0.82×）；⑤ 外部法案生效及中方反制落地窗口。不被「封板率回升 +11.79pct」「北证50 翻红」等枝节带偏——前者在地量下分母仅 60，后者不改广度。</p>
+<h3>3.3 顾得全：次要矛盾的反向激化路径</h3><p>次要矛盾有三条反向激化路径：① 法案自动生效后中方反制措施落地，可能把「悬而未决」重新升级为「全面供应链冲击」，使今日刚回流的业绩分支再度被无差别抛售；② 银企直连攻击若扩散至银行核心系统或引发监管收紧，网安事件催化会转为金融 IT 合规成本冲击；③ 缩量下高标（天融信 9 天 5 板、首板占比 86.4%）一旦开板，会放大「昨日触板 -4.00%」的负反馈。</p>
+<h3>3.4 跟得上：成为主要矛盾的条件清单与转移判据</h3><p>当前主要矛盾成立的条件：成交额持续低于 5 日均、外部法案未明确落地、电子/光纤利润高增成为唯一可验证的景气源。转移判据：① 若成交额回升至 5 日均以上且上涨占比 >50%，矛盾将从「存量再定价」转为「增量共识形成」；② 若法案落地并触发实质反制、且通信设备与光纤概念主力转负，矛盾将退回「外部冲击下的无差别去估值」；③ 若 1—12 月或一季报显示光纤/电子利润增速回落，业绩分支的吸金基础消失。</p>
+</section>
+
+<section>
+<h2 class="sec">四、把握发展（平衡 · 阶段 · 时机）</h2>
+<h3>4.1 平衡：当前是哪一种「平衡法」占主导</h3><p>三种平衡法中，今日<strong>「促低就高」占主导但受总量约束</strong>：统计局利润数据给光纤光缆、电子电路、电池提供了真实业绩证据，资金从高估值/受管制的半导体、消费电子迁往业绩可兑现方向（电池连续两日净流入 +5.53 → +14.97 亿），这是比纯题材轮动更健康的新平衡雏形；但「压高就低」仍在贵金属（-3.14%）、地产端体现，且总成交 ¥11346.11亿不足以同时托起两条线，故表现为跷跷板而非普涨。新平衡真正成立需要后续订单/季报持续兑现与成交放大，而非单日主力回流。</p>
+<h3>4.2 阶段：阶段性与连续性</h3><p>阶段判断：<strong>由「外部事件冲击下的无差别去估值」（12-25）转入「缩量筑底中的结构性再定价」</strong>。连续性证据：12-24 至 12-28 连续 3 个交易日两市成交低于 ¥12254亿，今日进一步创近 250 日新低；破坏力由 2.46× 收敛至 0.82× 说明恐慌端在退，但上涨占比 36.35% 与首板占比 86.4% 说明接力端未起。本阶段能做的是识别「谁有业绩、谁仍在失血」，不能跳过事件落地与放量确认直接宣布反转。</p>
+<h3>4.3 时机：量能与广度的双确认阈值</h3><p>双确认阈值（须同时满足）：① 量能：两市成交额 ≥ ¥12608.82亿（5 日均，较今日 +11.13%），且不再创近 250 日新低；② 广度：上涨家数占比 >50%（当前 36.35%，需新增约 762 只上涨）且破坏力量纲维持 ≤1.0×。单日地量、单日封板率回升或单一指数翻红均不构成时机信号。</p>
+</section>
+
+<section>
+<h2 class="sec">五、对立统一防片面（逐条自查）</h2>
+<ol><li><strong>是否因指数几乎走平而忽略个股普跌？</strong>已显式列出 2030 涨 / 3354 跌、上涨占比 36.35%、跌幅≤-5% 共 196 只，不以「沪指仅跌 0.11%」代替广度。</li><li><strong>是否因普跌而忽略承接与改善？</strong>已列出封板率 +11.79pct、破坏力 2.46×→0.82×、行业净流出收敛 ¥350.54 亿与统计局一手业绩证据。</li><li><strong>是否把单一外部事件推向两个极端？</strong>没有把「特朗普不签」解读为利空解除，也没有把「法案自动生效」解读为必然崩盘；客观状态是签署风险降级但约束仍在，市场因此选择链内分层定价。</li><li><strong>是否把历史经验当规律？</strong>近 250 日地量（¥11346.11亿）只作为量能基准，不作「地量见底」推论；明确给出与 5 日均、上涨占比的双确认阈值。</li></ol>
+</section>
+
+<section>
+<h2 class="sec">六、方法具体落实：可证伪观察表</h2>
+<table><thead><tr><th>观察项</th><th>当前基准</th><th>转折确认条件</th><th>若不满足的含义</th></tr></thead><tbody><tr><td class="nm">量能（成交额）</td><td>¥11346.11亿，近250日新低</td><td>≥ ¥12608.82亿（5日均）且不创新低</td><td>存量跷跷板延续，业绩分支的吸金只能以抽血其他方向为代价</td></tr><tr><td class="nm">主要矛盾部位（硬件链资金）</td><td>通信设备 +20.49、电池 +14.97、半导体 -32.25 亿</td><td>通信设备/光纤概念主力连续两日净流入，同时半导体净流出收敛至 &gt;-10亿</td><td>业绩再定价未扩散，仍限于光纤/电池少数分支</td></tr><tr><td class="nm">事件窗口（法案与反制）</td><td>特朗普称不签但不否决；中方表态坚决反制</td><td>法案正式生效文本 + 中方反制清单明确落地</td><td>不确定性溢价维持，半导体与消费电子估值端继续承压</td></tr><tr><td class="nm">防御端质量（红利/黄金）</td><td>红利指数 +0.69%；贵金属 -3.14%、黄金ETF放量 +88.9% 收 -0.47%</td><td>红利上涨伴随主力净流入且黄金ETF与贵金属同向</td><td>防御端仅为缩量避险，不能承担指数上攻任务</td></tr><tr><td class="nm">「促低就高」验证</td><td>统计局 1—11月光纤制造利润 +6.6倍、电子电路 +97.2%；电池连续两日主力回流</td><td>后续月度/季报利润增速延续 + 光纤/电池龙头放量不回落</td><td>今日业绩分支属一次性数据催化，而非持续景气</td></tr><tr><td class="nm">广度与接力</td><td>上涨占比 36.35%、首板占比 86.4%、破坏力 0.82×</td><td>上涨占比 &gt;50% 且 2 板/3 板梯队扩容、破坏力 ≤1.0×</td><td>情绪修复停留在「卖压减弱」，未进入「赚钱效应扩散」</td></tr></tbody></table>
+</section>
+
+<section>
+<h2 class="sec">七、风险等级分类（依据：政策 / 资金 / 估值 / 筹码 / 位置）</h2>
+<table><thead><tr><th>等级</th><th>方向</th><th>依据（政策 / 资金 / 估值 / 筹码 / 位置）</th><th>主要风险</th></tr></thead><tbody><tr><td><span class="tag t-low">低</span></td><td class="nm">光纤/光通信/电子布/覆铜板、玻璃玻纤、电池</td><td>一手业绩：统计局 1—11 月光纤制造利润 +6.6 倍、光缆 +1.7 倍、电子电路 +97.2%；主力净流入集中（通信设备 +20.49、光纤概念 +25.21、电池 +14.97 亿）；工信部锂电产能调控</td><td>缩量下拥挤度上升，若量能不放大，冲高兑现概率高</td></tr><tr><td><span class="tag t-low">低</span></td><td class="nm">红利 / 银行 / 航运港口</td><td>红利指数 +0.69%、中证红利年初至今 +1.47% 且距年内高点仅 -7.02%；政策稳市与低波动属性</td><td>防御端若持续缩量上涨而主力净流出，则仅是被动配置承接</td></tr><tr><td><span class="tag t-mid">中</span></td><td class="nm">网络安全 / 工业母机 / 可控核聚变</td><td>银企直连漏洞为真实事件催化，天融信 9天5板、秦川机床 3天2板；但软件开发主力 -14.74 亿、首板占比高</td><td>事件驱动持续性依赖后续披露，高标开板易引发梯队断层</td></tr><tr><td><span class="tag t-high">高</span></td><td class="nm">半导体 / 科创芯片 / 消费电子</td><td>出口管制法案自动生效悬而未决；半导体主力 -32.25 亿、消费电子 -9.49 亿；科创50 -1.83% 且科创50ETF缩量 -24.4%</td><td>外部政策与 HBM/算力预期双向扰动，筹码尚未出清</td></tr><tr><td><span class="tag t-high">高</span></td><td class="nm">贵金属 / 房地产 / 小微盘高标</td><td>贵金属 -3.14% 领跌、黄金ETF放量下跌；跌停池房地产开 6 家居首；昨日触板概念 -4.00%</td><td>无主力承接，缩量环境下负反馈易被放大</td></tr></tbody></table>
+</section>
+
+<section>
+<h2 class="sec">八、数据来源、口径说明与风险提示</h2>
+<ul><li><strong>一手来源</strong>：国家统计局《2026 年 1—11 月份全国规模以上工业企业利润增长 14.8%》及工业司解读（2026-12-27，stats.gov.cn）；商务部/外交部就《2026 年出口管制现代化法案》答记者问；杭州银行 2026-12-27《关于防范操作系统高危漏洞风险的温馨提示》、泉州银行 2026-12-25 风险提示。</li><li><strong>行情数据</strong>：腾讯行情快照（qt.gtimg.cn，2026-12-28 15:35）、westock CLI（涨跌分布/行业与概念榜/ETF/龙虎榜/日线）、新浪全 A 快照、东财 push2ex 涨停/跌停/炸板池、同花顺涨停池；跨日基准取本仓库 12-25 报告 CDATA 现算。</li><li><strong>媒体转述（与一手分层标注）</strong>：澎湃新闻/财联社/21 财经/券商中国/上海证券报/东方财富研究中心 12-28 收评与要闻；涉及特朗普社媒表态、SK 海力士跌幅、恒生科技盘中跌幅、银企直连损失规模、机构观点者均为媒体转述，未作一手事实认定。</li><li><strong>口径说明</strong>：两市成交额统一取沪深两市 ¥11,346.11 亿（沪 5,205.28 + 深 6,140.83），与含北交所的全市场 ¥11,407.20 亿及媒体 11,411 亿并列注明；涨停/跌停以东财 push2ex 池为主口径并列出 westock、同花顺、新浪 ≥9.8% 口径；主力资金净额为 westock 行业/概念统计口径，不同数据商阈值可能不同。</li></ul>
+<div class="box"><p class="big">风险提示：本报告仅以辩证矛盾分析法对已发生盘面作结构化复盘与方法论演示，所有观察项均附可证伪条件，<strong>不构成任何投资建议或买卖依据</strong>。市场有风险，决策需独立判断并自担后果。</p></div>
+</section>
+
+<footer>矛盾分析法盘面复盘 · 生成于 2026-12-28 15:35（收盘后） · 涨=红 / 跌=绿 · 本报告不构成投资建议</footer>
+</div>
+
+<script>
+var CDATA = {"idx": [{"n": "中证红利", "v": 0.32}, {"n": "红利指数", "v": 0.69}, {"n": "上证50", "v": -0.1}, {"n": "沪深300", "v": -0.07}, {"n": "上证指数", "v": -0.11}, {"n": "深证成指", "v": -0.34}, {"n": "中证500", "v": -0.09}, {"n": "中证1000", "v": -0.55}, {"n": "创业板指", "v": 0.23}, {"n": "科创50", "v": -1.83}, {"n": "科创综指", "v": -1.17}, {"n": "国证2000", "v": -0.57}, {"n": "北证50", "v": 0.09}], "ind": [{"n": "玻璃玻纤", "v": 2.89, "f": 5.49}, {"n": "种植业", "v": 1.91, "f": 1.51}, {"n": "航运港口", "v": 1.79, "f": -0.93}, {"n": "航空装备Ⅱ", "v": 1.78, "f": 1.02}, {"n": "通信设备", "v": 1.61, "f": 20.49}, {"n": "轨交设备Ⅱ", "v": 1.6, "f": 0.27}, {"n": "普钢", "v": 1.57, "f": -0.07}, {"n": "航海装备Ⅱ", "v": 1.57, "f": 1.56}, {"n": "贵金属", "v": -3.14, "f": -3.13}, {"n": "酒店餐饮", "v": -2.97, "f": 0.01}, {"n": "渔业", "v": -2.95, "f": -0.57}, {"n": "教育", "v": -2.72, "f": -0.94}, {"n": "饰品", "v": -2.65, "f": -0.46}, {"n": "小家电", "v": -2.33, "f": 1.59}, {"n": "消费电子", "v": -2.18, "f": -9.49}, {"n": "照明设备Ⅱ", "v": -2.14, "f": 0.09}], "rev": [{"n": "半导体", "d0": 13.58, "d1": -77.03, "d2": -32.25}, {"n": "汽车零部件", "d0": 30.67, "d1": -25.04, "d2": -11.46}, {"n": "消费电子", "d0": 14.42, "d1": -30.28, "d2": -9.49}, {"n": "通用设备", "d0": 19.9, "d1": -20.28, "d2": 0.96}, {"n": "自动化设备", "d0": 15.94, "d1": -22.15, "d2": 0.97}, {"n": "软件开发", "d0": 15.6, "d1": 9.14, "d2": -14.74}, {"n": "电池", "d0": -11.12, "d1": 5.53, "d2": 14.97}, {"n": "小金属", "d0": -9.51, "d1": 9.43, "d2": -0.28}], "senti": {"labels": ["涨停家数", "触及涨停", "封板率(%)", "跌停家数"], "y": [24, 39, 61.54, 66], "t": [44, 60, 73.33, 46]}, "amt": {"labels": ["12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28"], "v": [13515.5, 14017.4, 13514.2, 13466.4, 13598.9, 14340.1, 13110.2, 11982.7, 12265.0, 11346.1]}, "etf": [{"n": "创业板ETF易方达", "r": 33.4, "c": 0.36, "a": 121.95}, {"n": "科创半导体ETF华夏", "r": -23.1, "c": -0.71, "a": 73.64}, {"n": "科创50ETF华夏", "r": -24.4, "c": -2.06, "a": 61.65}, {"n": "沪深300ETF华泰柏瑞", "r": -23.9, "c": -0.18, "a": 28.5}, {"n": "黄金ETF华安", "r": 88.9, "c": -0.47, "a": 25.71}, {"n": "沪深300ETF易方达", "r": 108.7, "c": -0.21, "a": 22.83}, {"n": "科创芯片ETF嘉实", "r": -0.3, "c": -1.83, "a": 21.44}, {"n": "通信ETF国泰", "r": 5.2, "c": 1.66, "a": 14.88}, {"n": "上证50ETF华夏", "r": -8.8, "c": -0.32, "a": 13.2}, {"n": "中证500ETF南方", "r": -35.4, "c": -0.16, "a": 12.84}, {"n": "银行ETF华宝", "r": 4.4, "c": 0.22, "a": 8.04}]};
+var UP = "#d92b2b", DN = "#0f9d58", AX = "#64748b";
+function c(v){return v>0?UP:(v<0?DN:AX)}
+function mk(id, opt){
+  var el=document.getElementById(id); if(!el||!window.echarts) return;
+  var ch=echarts.init(el); ch.setOption(opt); window.addEventListener('resize',function(){ch.resize()});
+}
+function renderAll(){
+  if(!window.echarts) return;
+  mk('c_idx',{grid:{left:92,right:52,top:12,bottom:20},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    xAxis:{type:'value',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#edf1f7'}}},
+    yAxis:{type:'category',data:CDATA.idx.map(function(x){return x.n}),axisLabel:{fontSize:11,color:'#39475a'}},
+    series:[{type:'bar',barWidth:'62%',data:CDATA.idx.map(function(x){return {value:x.v,itemStyle:{color:c(x.v)}}}),
+      label:{show:true,position:'right',formatter:function(p){return (p.value>0?'+':'')+p.value+'%'},fontSize:10,color:'#39475a'}}]});
+  mk('c_ind',{tooltip:{trigger:'axis'},legend:{top:0,textStyle:{fontSize:11}},
+    grid:{left:48,right:56,top:36,bottom:76},
+    xAxis:{type:'category',data:CDATA.ind.map(function(x){return x.n}),
+      axisLabel:{fontSize:10,color:'#39475a',interval:0,rotate:32}},
+    yAxis:[{type:'value',name:'涨跌%',splitLine:{lineStyle:{color:'#edf1f7'}}},
+           {type:'value',name:'主力亿'}],
+    series:[{name:'涨跌幅%',type:'bar',barWidth:'50%',data:CDATA.ind.map(function(x){return {value:x.v,itemStyle:{color:c(x.v)}}}),
+             label:{show:true,position:'top',formatter:function(p){return (p.value>0?'+':'')+p.value},fontSize:9,color:'#39475a'}},
+            {name:'主力净额(亿)',type:'line',yAxisIndex:1,data:CDATA.ind.map(function(x){return x.f}),
+             itemStyle:{color:'#2f5cc8'},lineStyle:{width:2},symbolSize:6}]});
+  mk('c_rev',{tooltip:{trigger:'axis'},legend:{top:0,textStyle:{fontSize:11}},
+    grid:{left:50,right:16,top:36,bottom:66},
+    xAxis:{type:'category',data:CDATA.rev.map(function(x){return x.n}),
+      axisLabel:{fontSize:10,color:'#39475a',interval:0,rotate:30}},
+    yAxis:{type:'value',name:'¥亿',splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{name:'12-24',type:'bar',data:CDATA.rev.map(function(x){return x.d0}),itemStyle:{color:'#cbd5e1'},barWidth:'26%'},
+            {name:'12-25',type:'bar',data:CDATA.rev.map(function(x){return x.d1}),itemStyle:{color:'#94a3b8'},barWidth:'26%'},
+            {name:'12-28',type:'bar',data:CDATA.rev.map(function(x){return x.d2}),itemStyle:{color:'#2f5cc8'},barWidth:'26%'}]});
+  mk('c_senti',{tooltip:{trigger:'axis'},legend:{top:0,textStyle:{fontSize:11}},
+    grid:{left:44,right:16,top:36,bottom:30},
+    xAxis:{type:'category',data:CDATA.senti.labels,axisLabel:{fontSize:10,color:'#39475a',interval:0}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{name:'12-25',type:'bar',data:CDATA.senti.y,itemStyle:{color:'#a9b8cf'}},
+            {name:'12-28',type:'bar',data:CDATA.senti.t,itemStyle:{color:'#2f5cc8'}}]});
+  mk('c_amt',{tooltip:{trigger:'axis'},grid:{left:62,right:20,top:16,bottom:30},
+    xAxis:{type:'category',data:CDATA.amt.labels,axisLabel:{fontSize:10,color:'#39475a'}},
+    yAxis:{type:'value',name:'¥亿',min:10000,splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{type:'bar',barWidth:'52%',data:CDATA.amt.v.map(function(v,i){return {value:v,itemStyle:{color:i===CDATA.amt.v.length-1?DN:'#9db4d8'}}}),
+      label:{show:true,position:'top',fontSize:10,color:'#39475a'}}]});
+  mk('c_etf',{tooltip:{trigger:'axis'},legend:{top:0,textStyle:{fontSize:11}},
+    grid:{left:48,right:20,top:36,bottom:82},
+    xAxis:{type:'category',data:CDATA.etf.map(function(x){return x.n}),
+      axisLabel:{fontSize:10,color:'#39475a',interval:0,rotate:38}},
+    yAxis:{type:'value',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#edf1f7'}}},
+    series:[{name:'成交额环比%',type:'bar',data:CDATA.etf.map(function(x){return {value:x.r,itemStyle:{color:c(x.r)}}}),barWidth:'48%'},
+            {name:'今日涨跌%',type:'line',data:CDATA.etf.map(function(x){return x.c}),
+             itemStyle:{color:'#b4690e'},lineStyle:{width:2},symbolSize:5}]});
+}
+function loadEcharts(urls){
+  if(window.echarts){renderAll();return;}
+  if(!urls.length){return;}
+  var s=document.createElement('script'); s.src=urls.shift();
+  s.onload=function(){if(window.echarts)renderAll();else loadEcharts(urls)};
+  s.onerror=function(){loadEcharts(urls)};
+  document.head.appendChild(s);
+}
+loadEcharts(['../assets/echarts.min.js','assets/echarts.min.js','https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js']);
+</script>
+</body>
+</html>
