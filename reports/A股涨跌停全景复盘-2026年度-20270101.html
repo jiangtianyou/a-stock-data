@@ -183,6 +183,35 @@ th{background:#eef1f6;font-weight:600;}
 <div class="src">恐慌日聚集在1月末、7月、10月末~12月——与指数三段下跌吻合。</div>
 </div>
 
+<div class="card">
+<h3>专题：极端恐慌日（跌停&gt;100家）收盘抄底、次日收盘卖出——科创50 vs 创业板指</h3>
+<p style="margin:6px 0">更严格定义：当日跌停家数 &gt; 100。2026全年仅 <b>4个样本日</b>（7/13、7/17、7/20、8/19），规则为信号日收盘买入指数、次日收盘卖出。</p>
+<table>
+<thead><tr><th>恐慌日</th><th>跌停家数</th><th>科创50(000688)</th><th>创业板指(399006)</th><th>上证指数(对照)</th></tr></thead>
+<tbody>
+<tr><td>2026-07-13</td><td>172</td><td class="up">+0.77%</td><td class="up">+3.43%</td><td class="up">+1.36%</td></tr>
+<tr><td>2026-07-17</td><td>192</td><td class="up">+0.19%</td><td class="up">+0.42%</td><td class="up">+0.85%</td></tr>
+<tr><td>2026-07-20</td><td>210</td><td class="up"><b>+10.73%</b></td><td class="up"><b>+7.05%</b></td><td class="up">+1.79%</td></tr>
+<tr><td>2026-08-19</td><td>118</td><td class="down">-0.87%</td><td class="up">+0.64%</td><td class="up">+0.24%</td></tr>
+<tr><td><b>单笔均值</b></td><td>—</td><td class="up"><b>+2.71%</b></td><td class="up"><b>+2.88%</b></td><td class="up">+1.06%</td></tr>
+<tr><td><b>胜率</b></td><td>—</td><td>3/4</td><td>4/4</td><td>4/4</td></tr>
+<tr><td><b>逐笔复利累计</b></td><td>—</td><td class="up">+10.83%</td><td class="up">+11.90%</td><td class="up">+4.31%</td></tr>
+</tbody>
+</table>
+<div class="src">跌停家数：同花顺跌停池；指数收盘价：腾讯行情日K（科创50已用不复权数据交叉验证7/21涨幅真实性：1718.69→1903.16）。计算时点2027-01-01。</div>
+<div id="c6" class="chart-sm"></div>
+<h3>敏感性检验：这组数字为什么不能当策略用</h3>
+<table>
+<thead><tr><th>检验口径</th><th>科创50</th><th>创业板指</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>剔除7/20单笔后均值</td><td>+0.03%</td><td>+1.50%</td><td>收益几乎全靠7/21暴力反抽一笔（科创50单日+10.73%）</td></tr>
+<tr><td>T+5持有均值</td><td class="down">-1.64%</td><td class="down">-0.85%</td><td>7/13那笔T+5：科创50 -13.82%、创业板 -7.53%</td></tr>
+<tr><td>7/13买入持有至7/21</td><td class="down">-4.57%</td><td class="down">-1.01%</td><td>7月恐慌是下跌中继：7/13→7/17科创50再跌14%</td></tr>
+</tbody>
+</table>
+<div class="note">⚠️ 三个必须直说的问题：① 4个样本里3个来自同一轮7月危机，本质是对单一事件的回测，无统计显著性；② 收益结构是"低胜率样本×单笔极端反抽"，剔除7/20后科创50期望≈0；③ "次日收盘卖"在7/13那笔+0.77%落袋纯属反抽节奏踩对——同信号在危机中段（7/13、7/17）给出的入场点随后继续深跌，事前无法区分"最后一跌"与"下跌中继"。未扣交易成本（ETF约0.1~0.3%/笔会吃掉小额收益）。它更像"极端恐慌后博隔日反抽"的短线博弈，不是可外推的稳定规律。</div>
+</div>
+
 <h2>六、全年情绪周期划分</h2>
 <div class="card" style="overflow-x:auto">
 <table>
@@ -214,7 +243,7 @@ th{background:#eef1f6;font-weight:600;}
 <li>涨停/跌停/炸板家数：同花顺涨停雷达池口径（沪深A股，含20%涨跌幅品种；ST与北交所处理以该源为准），逐日接口抓取，非交易所一手统计。与腾讯自选股宽度数据交叉验证：12/29涨停60 vs 61、跌停15 vs 13；11/27涨停413 vs 421——差异±1~8家，源于ST/新股/北交所口径，趋势与极值判断不受影响。</li>
 <li>炸板率=当日炸板池家数/(涨停池+炸板池)，为收盘口径，不含盘中触板未计入炸板池的情形。</li>
 <li>连板高度取同花顺连板梯队最高档（如"13天8板"按8板计），与东财"几天几板"口径可能差1~2板。</li>
-<li>事件研究仅2026单年小样本，未扣交易成本，未做显著性检验，结论不可外推。</li>
+<li>事件研究仅2026单年小样本，未扣交易成本，未做显著性检验，结论不可外推。极端恐慌日专题（跌停&gt;100家）仅4个样本且3个来自同一轮7月危机；科创50(000688)收盘价取自腾讯行情日K并经不复权数据交叉验证。</li>
 <li>原始数据：daily_limit.csv（242行逐日明细）；抓取脚本 fetch_limit_data.py、分析脚本 analyze.py 均在工作目录，可复现。</li>
 </ul>
 </div>
@@ -303,6 +332,19 @@ echarts.init(document.getElementById('c5')).setOption({
     markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: GRAY },
       data: [{ yAxis: 27.7, label: { formatter: '全年均值27.7%', position: 'insideEndTop' } }] }
   }]
+});
+
+echarts.init(document.getElementById('c6')).setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + '%'; } },
+  legend: { data: ['科创50', '创业板指', '上证指数'] },
+  grid: { left: 50, right: 20, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: ['7/13 (跌停172)', '7/17 (跌停192)', '7/20 (跌停210)', '8/19 (跌停118)'] },
+  yAxis: { type: 'value', name: '次日收益%' },
+  series: [
+    { name: '科创50', type: 'bar', data: [0.77, 0.19, 10.73, -0.87], itemStyle: { color: BLUE }, barMaxWidth: 30 },
+    { name: '创业板指', type: 'bar', data: [3.43, 0.42, 7.05, 0.64], itemStyle: { color: ORANGE }, barMaxWidth: 30 },
+    { name: '上证指数', type: 'bar', data: [1.36, 0.85, 1.79, 0.24], itemStyle: { color: GRAY }, barMaxWidth: 30 }
+  ]
 });
 </script>
 </body>
